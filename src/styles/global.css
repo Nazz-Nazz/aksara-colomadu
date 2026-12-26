@@ -745,3 +745,8 @@ input, select { border-radius: 6px; border-color: var(--line); background: #fff;
 .symbol-badge img { object-fit: contain; }
 .symbol-number { background: transparent; color: var(--teal); font-weight: 700; }
 .symbol-body { padding-top: 20px; }
+
+.team-carousel { position: relative; overflow: hidden; }
+.team-carousel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+.team-carousel img.active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .team-carousel img { transition: none; } }

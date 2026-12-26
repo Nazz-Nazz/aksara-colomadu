@@ -58,11 +58,11 @@ const symbolScenes = [
           <div class="team-card-body"><p class="eyebrow">DOSEN PEMBIMBING LAPANGAN</p><h3>Bu Budi Rodestawati</h3><p>Pendamping dan pembimbing tim selama masa pengabdian di Colomadu.</p></div>
         </article>
         <article class="team-card tone-kontur">
-          <div class="team-card-photo"><img src="/images/tim/saintek.jpg" alt="Anggota tim rumpun Saintek Aksara Colomadu" loading="lazy" /></div>
+          <div class="team-card-photo team-carousel" data-carousel><img src="/images/tim/saintek.jpg" alt="Anggota tim rumpun Saintek Aksara Colomadu" loading="lazy" /><img src="/images/tim/saintek-2.jpg" alt="Anggota tim rumpun Saintek Aksara Colomadu" loading="lazy" /><img src="/images/tim/saintek-3.jpg" alt="Anggota tim rumpun Saintek Aksara Colomadu" loading="lazy" /></div>
           <div class="team-card-body"><p class="eyebrow">RUMPUN SAINTEK</p><h3>Sains &amp; Teknologi</h3><p>Teknologi tepat guna, digitalisasi BUMDesa, dan pengelolaan sampah.</p></div>
         </article>
         <article class="team-card tone-cakrawala">
-          <div class="team-card-photo"><img src="/images/tim/soshum.jpg" alt="Anggota tim rumpun Soshum Aksara Colomadu" loading="lazy" /></div>
+          <div class="team-card-photo team-carousel" data-carousel><img src="/images/tim/soshum.jpg" alt="Anggota tim rumpun Soshum Aksara Colomadu" loading="lazy" /><img src="/images/tim/soshum-2.jpg" alt="Anggota tim rumpun Soshum Aksara Colomadu" loading="lazy" /><img src="/images/tim/soshum-3.jpg" alt="Anggota tim rumpun Soshum Aksara Colomadu" loading="lazy" /></div>
           <div class="team-card-body"><p class="eyebrow">RUMPUN SOSHUM</p><h3>Sosial &amp; Humaniora</h3><p>Pendidikan, budaya, dan pemberdayaan masyarakat desa.</p></div>
         </article>
       </div>
@@ -81,4 +81,12 @@ const symbolScenes = [
       </div>
     </section>
   </div>
+<script>
+document.querySelectorAll('[data-carousel]').forEach((box, offset) => {
+  const imgs = [...box.querySelectorAll('img')];
+  let i = 0;
+  imgs.forEach((im, j) => im.classList.toggle('active', j === 0));
+  setInterval(() => { imgs[i].classList.remove('active'); i = (i + 1) % imgs.length; imgs[i].classList.add('active'); }, 3500 + offset * 700);
+});
+</script>
 </BaseLayout>
