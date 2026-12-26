@@ -715,3 +715,24 @@ body { background: var(--paper); }
 .eyebrow { color: var(--brown); letter-spacing: .14em; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
+
+/* Desain awal, dibersihkan: segar biru-alam */
+:root { --paper:#f7faf7; --soft:#edf4ef; --line:#d8e4dc; --ink:#17352b; --muted:#5d7268; --green:#2e6b57; --green-deep:#17493c; --teal:#2f7f96; --gold:#c79a2e; --brown:#7a5c3e; }
+body { background: var(--paper); color: var(--ink); }
+.site-header { background: rgba(247,250,247,.96); border-bottom: 1px solid var(--line); }
+.eyebrow { color: var(--teal); }
+a:hover { color: var(--teal); }
+.section-head, .page-intro { border-bottom-color: var(--line); }
+.symbol-cell, .team-card, .program-card, .article-list .article-row, .featured-articles .article-row, .village-feature, .archive-entry { border-top: 2px solid #bcd8e2; }
+.symbol-scene, .program-card-photo, .team-card-photo { border-radius: 6px; }
+.symbol-badge { border-radius: 50%; background: #fff; border: 2px solid #fff; box-shadow: 0 4px 14px rgba(23,73,60,.18); }
+.symbol-number, .status-pill { background: rgba(23,73,60,.82); border-radius: 999px; }
+.week-jump a.active, .week-jump a:hover { background: var(--teal); border-color: var(--teal); }
+.archive-entry-marker { background: var(--teal); border-radius: 50%; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; }
+.note-panel { border-left-color: var(--teal); background: #eef6f8; padding: 20px 22px; border-radius: 6px; }
+.intro-band { background: #eef6f8; }
+.section-soft { background: #f0f6f1; }
+.program-section-dark { background: var(--green-deep); }
+button, .button, .reset-button { border-radius: 999px; }
+input, select { border-radius: 6px; border-color: var(--line); background: #fff; }
+.photo-placeholder figcaption { background: transparent; }
