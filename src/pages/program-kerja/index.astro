@@ -27,7 +27,7 @@ const status = [...new Set(proker.map((i) => i.data.status))].sort();
       </div>
     </form>
     <div class="results-line"><span id="jumlah-proker">{proker.length} program ditampilkan</span><span>Informasi diperbarui sesuai dokumentasi</span></div>
-    <div class="program-list" id="daftar-proker">{proker.map((item) => <ProgramRow program={item} />)}</div>
+    <div class="program-grid" id="daftar-proker">{proker.map((item) => <ProgramRow program={item} card />)}</div>
     <div class="empty-state" id="proker-kosong" hidden>
       <p class="eyebrow">TIDAK ADA HASIL</p><h2>Belum ada program untuk filter ini</h2>
       <p>Lokasi beberapa program masih menunggu konfirmasi. Atur ulang filter untuk melihat seluruh katalog.</p>

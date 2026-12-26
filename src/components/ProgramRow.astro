@@ -1,9 +1,23 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { program: CollectionEntry<'proker'>; }
-const { program } = Astro.props;
+interface Props { program: CollectionEntry<'proker'>; card?: boolean; }
+const { program, card = false } = Astro.props;
 const statusClass = program.data.status.toLowerCase().replace(/\s+/g, '-');
 ---
+{card ? (
+<article class="program-card" data-proker data-pilar={program.data.pilar} data-desa={program.data.desa} data-status={program.data.status} data-jenis={program.data.jenis}>
+  <a class="program-card-photo" href={`/program-kerja/${program.id}/`}>
+    {program.data.fotoSampul && <img src={program.data.fotoSampul} alt="" loading="lazy" />}
+    <span class={`status-pill status-${statusClass}`}>{program.data.status}</span>
+  </a>
+  <div class="program-card-body">
+    <p class="eyebrow">{program.data.pilar !== '-' ? program.data.pilar : program.data.jenis}</p>
+    <h3><a href={`/program-kerja/${program.id}/`}>{program.data.judul}</a></h3>
+    <p>{program.data.ringkasan}</p>
+    <div class="program-card-meta"><span>{program.data.desa === 'Belum ditentukan' ? '[Desa]' : `Desa ${program.data.desa}`}</span><a href={`/program-kerja/${program.id}/`} aria-label={`Detail ${program.data.judul}`}>Lihat program ↗</a></div>
+  </div>
+</article>
+) : (
 <article class="program-row" data-proker data-pilar={program.data.pilar} data-desa={program.data.desa} data-status={program.data.status} data-jenis={program.data.jenis}>
   <div class="program-row-main">
     <p class="eyebrow">{program.data.pilar !== '-' ? program.data.pilar : program.data.jenis}</p>
@@ -16,3 +30,4 @@ const statusClass = program.data.status.toLowerCase().replace(/\s+/g, '-');
     <a class="row-arrow" href={`/program-kerja/${program.id}/`} aria-label={`Detail ${program.data.judul}`}>↗</a>
   </div>
 </article>
+)}
