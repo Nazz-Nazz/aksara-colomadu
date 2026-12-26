@@ -47,15 +47,26 @@ const symbolScenes = [
     </section>
     <section class="team-section">
       <SectionHead eyebrow="ORANG-ORANG DI BALIK AKSARA" title="Tim Aksara" />
-      <p class="section-description">Ruang untuk mengenal anggota tim, program studi, subunit, dan peran masing-masing. Daftar anggota per sub unit dan dosen pembimbing lapangan akan ditambahkan setelah datanya terkonfirmasi.</p>
-      <div class="team-grid">
-        {[1, 2, 3, 4].map((n) => (
-          <article class="team-member">
-            <Photo label={`Foto anggota ${n}`} aspect="portrait" alt={`Anggota tim ${n}`} />
-            <div><h3>[Nama Anggota]</h3><p>[Program Studi]</p><span>[Subunit] · [Peran]</span></div>
-          </article>
-        ))}
+      <p class="section-description">Mahasiswa dari rumpun Saintek dan Soshum, didampingi dosen pembimbing lapangan, yang akan belajar dan berkarya bersama masyarakat Ngasem dan Bolon.</p>
+      <figure class="team-hero-photo">
+        <img src="/images/tim/foto-bersama.jpg" alt="Foto bersama tim KKN Aksara Colomadu di tangga Gedung Pusat UGM" loading="lazy" width="1600" height="1067" />
+        <figcaption><span>Foto bersama tim Aksara Colomadu.</span><span class="photo-credit">Dokumentasi Aksara Colomadu</span></figcaption>
+      </figure>
+      <div class="team-cards">
+        <article class="team-card tone-kuncup">
+          <div class="team-card-photo"><img src="/images/tim/dpl.jpg" alt="Dosen pembimbing lapangan Aksara Colomadu" loading="lazy" /></div>
+          <div class="team-card-body"><p class="eyebrow">DOSEN PEMBIMBING LAPANGAN</p><h3>Bu Budi Rodestawati</h3><p>Pendamping dan pembimbing tim selama masa pengabdian di Colomadu.</p></div>
+        </article>
+        <article class="team-card tone-kontur">
+          <div class="team-card-photo"><img src="/images/tim/saintek.jpg" alt="Anggota tim rumpun Saintek Aksara Colomadu" loading="lazy" /></div>
+          <div class="team-card-body"><p class="eyebrow">RUMPUN SAINTEK</p><h3>Sains &amp; Teknologi</h3><p>Teknologi tepat guna, digitalisasi BUMDesa, dan pengelolaan sampah.</p></div>
+        </article>
+        <article class="team-card tone-cakrawala">
+          <div class="team-card-photo"><img src="/images/tim/soshum.jpg" alt="Anggota tim rumpun Soshum Aksara Colomadu" loading="lazy" /></div>
+          <div class="team-card-body"><p class="eyebrow">RUMPUN SOSHUM</p><h3>Sosial &amp; Humaniora</h3><p>Pendidikan, budaya, dan pemberdayaan masyarakat desa.</p></div>
+        </article>
       </div>
+      <p class="placeholder-note">Daftar nama anggota per sub unit akan ditambahkan setelah datanya terkonfirmasi.</p>
     </section>
     <section class="about-contact">
       <div>
