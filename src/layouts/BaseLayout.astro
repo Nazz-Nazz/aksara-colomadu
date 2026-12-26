@@ -17,7 +17,9 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta property="og:image" content="https://aksara-colomadu.pages.dev/images/logo/logo-aksara.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
@@ -28,7 +30,7 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
     <header class="site-header">
       <div class="header-inner container">
         <a href="/" class="brand" aria-label="Aksara Colomadu, beranda">
-          <span class="brand-mark" aria-hidden="true"><span></span><i></i></span>
+          <img class="brand-logo" src="/images/logo/logo-aksara.png" alt="" width="44" height="44" />
           <span class="brand-wordmark"><strong>Aksara</strong><small>Colomadu</small></span>
         </a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navigasi-utama"><span></span><span></span></button>
@@ -45,7 +47,7 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
       <div class="container footer-main">
         <div class="footer-brand-block">
           <a href="/" class="brand brand-footer">
-            <span class="brand-mark" aria-hidden="true"><span></span><i></i></span>
+            <img class="brand-logo" src="/images/logo/logo-aksara.png" alt="" width="44" height="44" />
             <span class="brand-wordmark"><strong>Aksara</strong><small>Colomadu</small></span>
           </a>
           <p>Berkarya Beraksara, Aksara Colomadu.</p>

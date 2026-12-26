@@ -13,7 +13,7 @@ import { logoPhilosophy, site } from '../data/site';
     </div>
     <section class="about-lead">
       <div class="about-lead-mark">
-        <span class="brand-mark brand-mark-large" aria-hidden="true"><span></span><i></i></span>
+        <img class="about-logo" src="/images/logo/logo-aksara-border.png" alt="Logo resmi Aksara Colomadu" width="280" height="283" />
         <p class="eyebrow">IDENTITAS AKSARA</p>
       </div>
       <div>
@@ -27,7 +27,7 @@ import { logoPhilosophy, site } from '../data/site';
       <SectionHead eyebrow="MAKNA IDENTITAS" title="Lima elemen, satu cerita" />
       <div class="symbol-strip">
         {logoPhilosophy.map((item, i) => (
-          <div class="symbol-cell"><span>{String(i + 1).padStart(2, '0')}</span><h3>{item.name}</h3><p>{item.meaning}</p></div>
+          <div class="symbol-cell"><span>{String(i + 1).padStart(2, '0')}</span><img class="symbol-image" src={item.image} alt={`Elemen logo: ${item.name}`} loading="lazy" width="480" height="480" /><h3>{item.name}</h3><p>{item.meaning}</p></div>
         ))}
       </div>
     </section>

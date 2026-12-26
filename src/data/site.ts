@@ -22,24 +22,29 @@ export const nav = [
 
 export const logoPhilosophy = [
   {
-    name: 'Cerobong De Tjolomadoe',
-    meaning: 'Identitas sejarah Colomadu.',
+    name: 'Cerobong Asap De Tjolomadoe',
+    image: '/images/logo/elemen-cerobong.png',
+    meaning: 'Berdiri tegak sebagai ikon sejarah kebanggaan Colomadu, cerobong asap De Tjolomadoe melambangkan pijakan identitas lokal serta semangat inovasi yang tetap menghormati akar budaya dan memori kolektif masyarakat Desa Ngasem.',
   },
   {
     name: 'Pancaran Matahari',
-    meaning: 'Optimisme ekonomi warga.',
+    image: '/images/logo/elemen-matahari.png',
+    meaning: 'Melambangkan kehangatan, optimisme, dan energi penggerak kemandirian ekonomi desa. Elemen ini merepresentasikan harapan terbukanya ruang produktif melalui penguatan BUMDesa demi kesejahteraan merata bagi seluruh warga.',
   },
   {
     name: 'Cakrawala Sirkular',
-    meaning: 'Pengelolaan sampah yang berkelanjutan.',
+    image: '/images/logo/elemen-cakrawala.png',
+    meaning: 'Langit biru membentuk roda sirkular sebagai simbol pengelolaan sampah berkelanjutan. Garis melingkarnya mencerminkan siklus pemilahan hingga pemanfaatan kembali demi menciptakan ruang hidup dan lingkungan yang bersih dan lestari.',
   },
   {
     name: 'Kuncup Bunga Asam Jawa',
-    meaning: 'Potensi lokal yang sedang tumbuh.',
+    image: '/images/logo/elemen-kuncup.png',
+    meaning: 'Lengkungan merah muda terinspirasi dari kelopak bunga asam jawa yang mulai mekar. Melambangkan potensi lokal Desa Ngasem yang baru ditemukan dan dirawat agar tumbuh memberi manfaat luas.',
   },
   {
     name: 'Kontur Hijau',
-    meaning: 'Alam sebagai fondasi ketahanan warga.',
+    image: '/images/logo/elemen-kontur.png',
+    meaning: 'Menyerupai siluet gunung sebagai lambang fondasi alam serta ketangguhan sosial masyarakat. Bentuknya yang kokoh menopang seluruh elemen mencerminkan pertumbuhan bertahap menuju kemandirian desa melalui partisipasi aktif seluruh warganya.',
   },
 ];
 
