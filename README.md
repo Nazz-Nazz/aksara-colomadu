@@ -69,6 +69,7 @@ Pengaturan build di Cloudflare Pages:
 - Framework preset: Astro
 - Build command: `npm run build`
 - Build output directory: `dist`
+- Deploy command: `npx wrangler pages deploy dist --project-name=aksara-colomadu`
 - Node version: 22
 
 Setelah repo GitHub disambungkan, setiap push ke branch utama akan otomatis diterbitkan.
