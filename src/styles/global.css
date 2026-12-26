@@ -657,3 +657,10 @@ h1, h2, h3 { text-wrap: balance; }
 .program-card-body h3 a { color: #4a7030; }
 .team-cards, .symbol-strip { align-items: stretch; }
 @media (max-width: 860px) { .village-detail { padding: 22px; gap: 26px; } .article-list, .program-grid { padding: 16px; border-radius: 20px; } }
+
+/* Simetri presisi Kenali Desa */
+.village-detail { grid-template-columns: 1fr 1fr; padding: 36px; }
+.village-detail-image, .village-detail-copy { justify-content: flex-start; height: 100%; }
+.village-detail-image .photo-placeholder { flex: 1; display: flex; flex-direction: column; }
+.village-detail-image .photo-placeholder-inner { flex: 1; min-height: 0; }
+.village-detail-copy .text-link { margin-top: auto; padding-top: 18px; }
