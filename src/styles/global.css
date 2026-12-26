@@ -523,7 +523,8 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 /* Logo resmi Aksara Colomadu */
-.brand-logo { width: 44px; height: 44px; object-fit: contain; flex: none; }
+.brand-logo { width: 44px; height: 44px; object-fit: contain; flex: none; border-radius: 50%; mix-blend-mode: multiply; }
+.symbol-image, .about-logo { mix-blend-mode: multiply; }
 .brand-footer .brand-logo { width: 52px; height: 52px; }
 .about-logo { width: min(280px, 70vw); height: auto; }
 .symbol-image { width: 100%; max-width: 170px; height: auto; display: block; margin: 4px 0 14px; }
