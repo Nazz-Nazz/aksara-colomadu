@@ -601,3 +601,38 @@ h1, h2, h3 { text-wrap: balance; }
 @media (max-width: 1000px) { .program-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .program-grid { grid-template-columns: 1fr; } .archive-entry { padding: 20px; } }
 @media (prefers-reduced-motion: reduce) { .program-card, .program-card-photo img { transition: none; } .program-card:hover { transform: none; } }
+
+/* Bahasa card alam di seluruh situs */
+.article-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; padding-block: 10px 20px; }
+.article-list .article-row { display: flex; flex-direction: column; gap: 0; padding: 0; border: 1px solid rgba(112,104,70,.20); border-radius: 18px; overflow: hidden; background: #fffaf0; box-shadow: 0 14px 34px rgba(92,78,46,.12); transition: transform .35s ease, box-shadow .35s ease; }
+.article-list .article-row:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(92,78,46,.18); }
+.article-list .article-image-link { display: block; height: 210px; overflow: hidden; }
+.article-list .article-image-link .photo-placeholder, .article-list .article-image-link figure { height: 100%; margin: 0; }
+.article-list .article-image-link img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.article-list .article-row:hover .article-image-link img { transform: scale(1.05); }
+.article-list .article-copy { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.article-list .meta-line { margin-top: auto; padding-top: 14px; }
+.filters-bar { background: linear-gradient(140deg,#ececd8,#f6f1e7); border: 1px solid rgba(112,104,70,.18); border-radius: 18px; padding: 22px; margin-top: 26px; }
+.village-feature { background: #fffaf0; border: 1px solid rgba(112,104,70,.20); border-radius: 20px; overflow: hidden; box-shadow: 0 14px 34px rgba(92,78,46,.12); transition: transform .35s ease, box-shadow .35s ease; }
+.village-feature:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(92,78,46,.18); }
+.village-feature .photo-placeholder, .village-feature figure { margin: 0; }
+.village-feature-copy { padding: 22px 24px 26px; }
+.themes-list { display: grid; gap: 14px; }
+.theme-item { border: 1px solid rgba(112,104,70,.20); border-radius: 16px; padding: 22px 24px; box-shadow: 0 10px 26px rgba(92,78,46,.08); transition: transform .35s ease, box-shadow .35s ease; }
+.theme-item:nth-child(1) { background: linear-gradient(120deg,#fbf3da,#fffaf0); }
+.theme-item:nth-child(2) { background: linear-gradient(120deg,#f6e8d8,#fffaf0); }
+.theme-item:nth-child(3) { background: linear-gradient(120deg,#e9ecd7,#fffaf0); }
+.theme-item:hover { transform: translateY(-4px); box-shadow: 0 18px 38px rgba(92,78,46,.14); }
+.week-preview { gap: 10px; border: none; }
+.week-preview-item { border: 1px solid rgba(112,104,70,.20); border-radius: 14px; background: linear-gradient(160deg,#ececd8,#fffaf0); padding: 18px 14px; transition: transform .3s ease; }
+.week-preview-item:first-child { border-left: 1px solid rgba(112,104,70,.20); }
+.week-preview-item:hover { transform: translateY(-4px); }
+.featured-articles .article-row { background: #fffaf0; border: 1px solid rgba(112,104,70,.18); border-radius: 18px; overflow: hidden; box-shadow: 0 12px 30px rgba(92,78,46,.10); }
+.featured-articles .article-copy { padding: 18px 20px 20px; }
+.village-detail-list { display: grid; gap: 22px; }
+.village-detail-list > * { background: #fffaf0; border: 1px solid rgba(112,104,70,.20); border-radius: 22px; overflow: hidden; box-shadow: 0 14px 34px rgba(92,78,46,.12); }
+.note-panel { border: 1px solid rgba(112,104,70,.20); border-left: 4px solid var(--gold); border-radius: 16px; background: linear-gradient(120deg,#fbf3da,#fffaf0); box-shadow: 0 10px 26px rgba(92,78,46,.08); }
+.intro-band { background: linear-gradient(180deg,#f1e9d2,#f6f1e7); }
+.section-soft { background: linear-gradient(180deg,#f0e9d8,#f6f1e7); }
+@media (max-width: 860px) { .article-list { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .article-list .article-row, .village-feature, .theme-item, .week-preview-item { transition: none; } .article-list .article-row:hover, .village-feature:hover, .theme-item:hover, .week-preview-item:hover { transform: none; } }
