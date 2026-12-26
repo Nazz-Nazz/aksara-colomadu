@@ -736,3 +736,12 @@ a:hover { color: var(--teal); }
 button, .button, .reset-button { border-radius: 999px; }
 input, select { border-radius: 6px; border-color: var(--line); background: #fff; }
 .photo-placeholder figcaption { background: transparent; }
+
+/* Filosofi logo: fokus elemen logo, tanpa foto latar */
+.symbol-scene { height: 170px; background: #eef6f8; }
+.symbol-scene > img { display: none; }
+.symbol-scene::after { content: none; }
+.symbol-badge { left: 50%; bottom: 22px; transform: translateX(-50%); width: 118px; height: 118px; border: none; box-shadow: none; background: transparent; }
+.symbol-badge img { object-fit: contain; }
+.symbol-number { background: transparent; color: var(--teal); font-weight: 700; }
+.symbol-body { padding-top: 20px; }
