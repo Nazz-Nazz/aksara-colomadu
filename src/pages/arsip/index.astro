@@ -16,6 +16,10 @@ const minggu = [...new Set(entries.map((e) => e.data.mingguKe))].sort((a, b) => 
       <h1>Arsip kegiatan</h1>
       <p class="page-intro-description">Jejak proses, pertemuan, dan pembelajaran selama perjalanan KKN.</p>
     </div>
+    <nav class="week-jump" aria-label="Lompat ke minggu">
+      <span class="week-jump-label">Minggu</span>
+      {[1, 2, 3, 4, 5, 6, 7].map((m) => <a href={`#minggu-${m}`} data-week-jump={m}>{m}</a>)}
+    </nav>
     <form class="archive-filters" id="filter-arsip">
       <div class="filter-select-wrap"><label for="f-minggu">Minggu</label>
         <select id="f-minggu" name="minggu"><option value="">Semua Minggu</option>{minggu.map((m) => <option value={m}>Minggu {m}</option>)}</select></div>
@@ -27,7 +31,7 @@ const minggu = [...new Set(entries.map((e) => e.data.mingguKe))].sort((a, b) => 
     </form>
     <div class="archive-list" id="daftar-arsip">
       {rendered.map(({ entry, Content }) => (
-        <article class="archive-entry" data-arsip data-minggu={entry.data.mingguKe} data-desa={entry.data.desa} data-kategori={entry.data.kategori}>
+        <article class="archive-entry" id={`minggu-${entry.data.mingguKe}`} data-arsip data-minggu={entry.data.mingguKe} data-desa={entry.data.desa} data-kategori={entry.data.kategori}>
           <div class="archive-entry-marker"><span>{String(entry.data.mingguKe).padStart(2, '0')}</span></div>
           <div class="archive-entry-content">
             <div class="archive-entry-meta"><span>MINGGU {entry.data.mingguKe}</span><span>{formatDate(entry.data.tanggal)}</span></div>
@@ -71,5 +75,17 @@ const minggu = [...new Set(entries.map((e) => e.data.mingguKe))].sort((a, b) => 
     form?.addEventListener('input', apply);
     form?.addEventListener('submit', (e) => e.preventDefault());
     document.querySelector('#reset-arsip')?.addEventListener('click', () => { form.reset(); apply(); });
+    const weekSelect = document.querySelector('#f-minggu');
+    for (const link of document.querySelectorAll('[data-week-jump]')) {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const m = link.dataset.weekJump;
+        if ([...weekSelect.options].some((o) => o.value === m)) weekSelect.value = m;
+        else weekSelect.value = '';
+        apply();
+        document.querySelectorAll('[data-week-jump]').forEach((l) => l.classList.toggle('is-active', l === link));
+        document.querySelector(`#minggu-${m}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
   </script>
 </BaseLayout>

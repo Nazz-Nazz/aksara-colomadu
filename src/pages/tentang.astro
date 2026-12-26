@@ -25,9 +25,9 @@ import { logoPhilosophy, site } from '../data/site';
     </section>
     <section class="section-symbols">
       <SectionHead eyebrow="MAKNA IDENTITAS" title="Lima elemen, satu cerita" />
-      <div class="symbol-list">
+      <div class="symbol-strip">
         {logoPhilosophy.map((item, i) => (
-          <div class="symbol-row"><span>{String(i + 1).padStart(2, '0')}</span><h3>{item.name}</h3><p>{item.meaning}</p></div>
+          <div class="symbol-cell"><span>{String(i + 1).padStart(2, '0')}</span><h3>{item.name}</h3><p>{item.meaning}</p></div>
         ))}
       </div>
     </section>
