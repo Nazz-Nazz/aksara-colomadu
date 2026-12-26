@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import ProgramRow from '../../components/ProgramRow.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const proker = (await getCollection('proker')).sort((a, b) => a.data.judul.localeCompare(b.data.judul));
+const pilar = [...new Set(proker.map((i) => i.data.pilar).filter((p) => p !== '-'))].sort();
+const desa = [...new Set(proker.map((i) => i.data.desa))].sort();
+const status = [...new Set(proker.map((i) => i.data.status))].sort();
+---
+<BaseLayout title="Program Kerja" description="Menelusuri gagasan dan proses kerja bersama masyarakat Desa Ngasem dan Desa Bolon.">
+  <div class="container page-shell">
+    <div class="page-intro">
+      <p class="eyebrow">DARI GAGASAN MENJADI PROSES</p>
+      <h1>Program kerja</h1>
+      <p class="page-intro-description">Menelusuri gagasan dan proses kerja bersama masyarakat Desa Ngasem dan Desa Bolon.</p>
+    </div>
+    <form class="catalog-controls" id="filter-proker">
+      <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Cari program kerja..." aria-label="Cari program kerja" /></label>
+      <div class="catalog-filter-grid">
+        <div class="filter-select-wrap"><label for="f-pilar">Pilar</label>
+          <select id="f-pilar" name="pilar"><option value="">Semua</option>{pilar.map((p) => <option value={p}>{p}</option>)}</select></div>
+        <div class="filter-select-wrap"><label for="f-desa">Desa</label>
+          <select id="f-desa" name="desa"><option value="">Semua Desa</option>{desa.map((d) => <option value={d}>{d}</option>)}</select></div>
+        <div class="filter-select-wrap"><label for="f-status">Status</label>
+          <select id="f-status" name="status"><option value="">Semua Status</option>{status.map((s) => <option value={s}>{s}</option>)}</select></div>
+        <button class="reset-button" type="button" id="reset-proker">Atur ulang</button>
+      </div>
+    </form>
+    <div class="results-line"><span id="jumlah-proker">{proker.length} program ditampilkan</span><span>Informasi diperbarui sesuai dokumentasi</span></div>
+    <div class="program-list" id="daftar-proker">{proker.map((item) => <ProgramRow program={item} />)}</div>
+    <div class="empty-state" id="proker-kosong" hidden>
+      <p class="eyebrow">TIDAK ADA HASIL</p><h2>Belum ada program untuk filter ini</h2>
+      <p>Lokasi beberapa program masih menunggu konfirmasi. Atur ulang filter untuk melihat seluruh katalog.</p>
+    </div>
+    <p class="catalog-footnote">Catatan: status dan desa pada data contoh merupakan placeholder awal. Perbarui berdasarkan informasi pelaksanaan yang telah diverifikasi.</p>
+  </div>
+  <script>
+    const form = document.querySelector('#filter-proker');
+    const rows = [...document.querySelectorAll('[data-proker]')];
+    const empty = document.querySelector('#proker-kosong');
+    const count = document.querySelector('#jumlah-proker');
+    function apply() {
+      const data = new FormData(form);
+      const q = String(data.get('q') || '').toLowerCase();
+      const pilar = String(data.get('pilar') || '');
+      const desa = String(data.get('desa') || '');
+      const status = String(data.get('status') || '');
+      let visible = 0;
+      for (const row of rows) {
+        const match = (!q || row.textContent.toLowerCase().includes(q)) && (!pilar || row.dataset.pilar === pilar) && (!desa || row.dataset.desa === desa) && (!status || row.dataset.status === status);
+        row.hidden = !match;
+        if (match) visible += 1;
+      }
+      empty.hidden = visible !== 0;
+      count.textContent = `${visible} program ditampilkan`;
+    }
+    form?.addEventListener('input', apply);
+    form?.addEventListener('submit', (e) => e.preventDefault());
+    document.querySelector('#reset-proker')?.addEventListener('click', () => { form.reset(); apply(); });
+  </script>
+</BaseLayout>

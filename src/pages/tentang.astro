@@ -1,0 +1,59 @@
+---
+import Photo from '../components/Photo.astro';
+import SectionHead from '../components/SectionHead.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { logoPhilosophy, site } from '../data/site';
+---
+<BaseLayout title="Tentang Aksara" description="Tentang tim KKN Aksara Colomadu, tema pengabdian, dan filosofi logonya.">
+  <div class="container page-shell about-shell">
+    <div class="page-intro">
+      <p class="eyebrow">TENTANG TIM</p>
+      <h1>Aksara Colomadu</h1>
+      <p class="page-intro-description">Sebuah ruang dokumentasi dan cerita dari perjalanan KKN-PPM UGM Periode IV di Desa Ngasem dan Desa Bolon.</p>
+    </div>
+    <section class="about-lead">
+      <div class="about-lead-mark">
+        <span class="brand-mark brand-mark-large" aria-hidden="true"><span></span><i></i></span>
+        <p class="eyebrow">IDENTITAS AKSARA</p>
+      </div>
+      <div>
+        <h2>Berkarya Beraksara, Aksara Colomadu.</h2>
+        <p>Aksara Colomadu menjadi ruang untuk merekam proses belajar, mengenali potensi desa, dan berbagi cerita dari kegiatan bersama masyarakat. Website ini disusun sebagai arsip yang dapat terus dilengkapi setelah masa KKN berakhir.</p>
+        <p>Tema resmi kami adalah penggalian potensi desa, pengembangan BUMDesa, dan pengelolaan sampah Desa Ngasem dan sekitarnya, Kecamatan Colomadu, Kabupaten Karanganyar.</p>
+        <p class="placeholder-note">KKN-PPM UGM Periode IV · Desember 2026 – Februari 2027</p>
+      </div>
+    </section>
+    <section class="section-symbols">
+      <SectionHead eyebrow="MAKNA IDENTITAS" title="Lima elemen, satu cerita" />
+      <div class="symbol-list">
+        {logoPhilosophy.map((item, i) => (
+          <div class="symbol-row"><span>{String(i + 1).padStart(2, '0')}</span><h3>{item.name}</h3><p>{item.meaning}</p></div>
+        ))}
+      </div>
+    </section>
+    <section class="team-section">
+      <SectionHead eyebrow="ORANG-ORANG DI BALIK AKSARA" title="Tim Aksara" />
+      <p class="section-description">Ruang untuk mengenal anggota tim, program studi, subunit, dan peran masing-masing. Daftar anggota per sub unit dan dosen pembimbing lapangan akan ditambahkan setelah datanya terkonfirmasi.</p>
+      <div class="team-grid">
+        {[1, 2, 3, 4].map((n) => (
+          <article class="team-member">
+            <Photo label={`Foto anggota ${n}`} aspect="portrait" alt={`Anggota tim ${n}`} />
+            <div><h3>[Nama Anggota]</h3><p>[Program Studi]</p><span>[Subunit] · [Peran]</span></div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="about-contact">
+      <div>
+        <p class="eyebrow">SAPA AKSARA</p>
+        <h2>Punya cerita untuk dibagikan?</h2>
+        <p>Hubungi tim Aksara Colomadu melalui kanal berikut.</p>
+      </div>
+      <div class="contact-links">
+        <a href={`mailto:${site.email}`}>{site.email} ↗</a>
+        <a href={site.instagram} target="_blank" rel="noreferrer">Instagram {site.instagramHandle} ↗</a>
+        <a href="https://www.tiktok.com/@aksara.colomadu" target="_blank" rel="noreferrer">TikTok @aksara.colomadu ↗</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

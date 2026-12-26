@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleRow from '../../components/ArticleRow.astro';
+import Photo from '../../components/Photo.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../data/site';
+export async function getStaticPaths() {
+  const proker = await getCollection('proker');
+  return proker.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+const artikel = (await getCollection('artikel', ({ data }) => data.status === 'siap-terbit' && data.prokerTerkait === item.id));
+const arsip = (await getCollection('arsip', ({ data }) => data.prokerTerkait === item.id))
+  .sort((a, b) => a.data.tanggal.valueOf() - b.data.tanggal.valueOf());
+const statusClass = item.data.status.toLowerCase().replace(/\s+/g, '-');
+---
+<BaseLayout title={item.data.judul} description={item.data.ringkasan}>
+  <div class="container page-shell detail-program-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><span><a href="/">Beranda</a></span><span><i>/</i><a href="/program-kerja/">Program Kerja</a></span><span><i>/</i><span aria-current="page">{item.data.judul}</span></span></nav>
+    <div class="program-detail-header">
+      <div>
+        <p class="eyebrow">{item.data.pilar !== '-' ? item.data.pilar : item.data.jenis}</p>
+        <h1>{item.data.judul}</h1>
+        <p class="page-intro-description">{item.data.ringkasan}</p>
+      </div>
+      <div class="program-detail-status">
+        <span class={`status status-${statusClass}`}>{item.data.status}</span>
+        <span>{item.data.desa === 'Belum ditentukan' ? '[Desa terkait]' : `Desa ${item.data.desa}`}</span>
+      </div>
+    </div>
+    <Photo src={item.data.fotoSampul} label="Foto dokumentasi program" aspect="wide" alt={item.data.judul} caption={item.data.keteranganFoto || 'Dokumentasi program — [Keterangan dan tanggal].'} credit="[Kredit Foto]" />
+    <div class="program-detail-content">
+      <div class="program-detail-main article-body"><Content /></div>
+      <aside class="program-detail-aside">
+        <span class="eyebrow">RINGKASAN</span>
+        <dl>
+          <div><dt>Penanggung jawab</dt><dd>{item.data.penanggungJawab}</dd></div>
+          <div><dt>Klaster</dt><dd>{item.data.klaster}</dd></div>
+          <div><dt>Jenis</dt><dd>{item.data.jenis}</dd></div>
+          <div><dt>Pilar</dt><dd>{item.data.pilar}</dd></div>
+          <div><dt>Status</dt><dd>{item.data.status}</dd></div>
+          <div><dt>Desa</dt><dd>{item.data.desa === 'Belum ditentukan' ? '[Belum ditentukan]' : `Desa ${item.data.desa}`}</dd></div>
+        </dl>
+        {artikel.map((entry) => (
+          <div class="aside-related"><span class="eyebrow">TULISAN TERKAIT</span><a href={`/tulisan/${entry.id}/`}>{entry.data.judul} ↗</a></div>
+        ))}
+        <a class="text-link" href="/arsip/">Lihat arsip kegiatan ↗</a>
+      </aside>
+    </div>
+    {arsip.length > 0 && (
+      <section class="related-articles">
+        <SectionHead eyebrow="DOKUMENTASI" title="Arsip kegiatan terkait" href="/arsip/" />
+        <div class="archive-list">
+          {arsip.map((entry) => (
+            <article class="archive-entry">
+              <div class="archive-entry-marker"><span>{String(entry.data.mingguKe).padStart(2, '0')}</span></div>
+              <div class="archive-entry-content">
+                <div class="archive-entry-meta"><span>MINGGU {entry.data.mingguKe}</span><span>{formatDate(entry.data.tanggal)}</span></div>
+                <div class="archive-entry-layout"><div><h2>{entry.data.judul}</h2></div></div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+    <a class="back-link" href="/program-kerja/">← Kembali ke katalog program</a>
+  </div>
+</BaseLayout>

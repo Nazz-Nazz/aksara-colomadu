@@ -1,0 +1,45 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleRow from '../../components/ArticleRow.astro';
+import Photo from '../../components/Photo.astro';
+import ProgramRow from '../../components/ProgramRow.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+export async function getStaticPaths() {
+  const desa = await getCollection('desa');
+  return desa.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { Content } = await render(item);
+const namaDesa = item.data.nama.replace('Desa ', '');
+const artikel = (await getCollection('artikel', ({ data }) => data.status === 'siap-terbit' && data.desa === namaDesa));
+const proker = (await getCollection('proker', ({ data }) => data.desa === namaDesa));
+---
+<BaseLayout title={item.data.nama} description={item.data.ringkasan}>
+  <div class="container page-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><span><a href="/">Beranda</a></span><span><i>/</i><a href="/kenali-desa/">Kenali Desa</a></span><span><i>/</i><span aria-current="page">{item.data.nama}</span></span></nav>
+    <div class="page-intro">
+      <p class="eyebrow">KENALI DESA · COLOMADU</p>
+      <h1>{item.data.nama}</h1>
+      <p class="page-intro-description">{item.data.ringkasan}</p>
+    </div>
+    <Photo src={item.data.fotoSampul} label={`Foto dokumentasi ${item.data.nama}`} aspect="wide" alt={item.data.nama} caption={item.data.keteranganFoto} />
+    {item.data.fakta.length > 0 && (
+      <dl class="meta-list">{item.data.fakta.map((f) => <div><dt>{f.label}</dt><dd>{f.nilai}</dd></div>)}</dl>
+    )}
+    <div class="article-body" style="max-width:720px;margin-top:45px"><Content /></div>
+    {artikel.length > 0 && (
+      <section class="related-articles">
+        <SectionHead eyebrow="AKSARA" title={`Tulisan dari ${namaDesa}`} href="/tulisan/" />
+        <div class="article-list">{artikel.map((entry) => <ArticleRow artikel={entry} />)}</div>
+      </section>
+    )}
+    {proker.length > 0 && (
+      <section class="related-articles">
+        <SectionHead eyebrow="INDEKS" title={`Program kerja di ${namaDesa}`} href="/program-kerja/" />
+        <div class="program-list">{proker.map((entry) => <ProgramRow program={entry} />)}</div>
+      </section>
+    )}
+    <a class="back-link" href="/kenali-desa/">← Kembali ke Kenali Desa</a>
+  </div>
+</BaseLayout>

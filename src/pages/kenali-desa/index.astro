@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import Photo from '../../components/Photo.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const desa = (await getCollection('desa')).sort((a, b) => a.data.nama.localeCompare(b.data.nama));
+// Urutan tampil: Ngasem lalu Bolon
+desa.sort((a, b) => (a.id === 'ngasem' ? -1 : b.id === 'ngasem' ? 1 : 0));
+const notes: Record<string, string[]> = {
+  ngasem: ['Profil dan karakter desa.', 'Potensi ekonomi dan kegiatan masyarakat.', 'Tradisi, lingkungan, dan inisiatif warga.'],
+  bolon: ['Profil dan karakter desa.', 'Potensi serta kegiatan masyarakat.', 'Praktik pengelolaan lingkungan.'],
+};
+---
+<BaseLayout title="Kenali Desa" description="Mengenal Desa Ngasem dan Desa Bolon, Kecamatan Colomadu, Kabupaten Karanganyar.">
+  <div class="container page-shell">
+    <div class="page-intro">
+      <p class="eyebrow">NGASEM &amp; BOLON · COLOMADU</p>
+      <h1>Kenali desa</h1>
+      <p class="page-intro-description">Mengenal lebih dekat ruang hidup, potensi, tradisi, dan masyarakat di Colomadu.</p>
+    </div>
+    <div class="village-detail-list">
+      {desa.map((item, i) => (
+        <section class={`village-detail ${i % 2 ? 'village-detail-reverse' : ''}`} id={item.id}>
+          <div class="village-detail-image">
+            <Photo src={item.data.fotoSampul} label={`Foto dokumentasi ${item.data.nama}`} aspect="wide" alt={item.data.nama} caption={item.data.keteranganFoto || `Dokumentasi ${item.data.nama} — [Keterangan dan tanggal].`} credit="[Kredit Foto]" />
+          </div>
+          <div class="village-detail-copy">
+            <p class="eyebrow">DESA {String(i + 1).padStart(2, '0')}</p>
+            <h2>{item.data.nama.replace('Desa ', '')}</h2>
+            <p>{item.data.ringkasan}</p>
+            <h3>Yang ingin kami kenali</h3>
+            <ul class="editorial-bullets">{(notes[item.id] ?? []).map((n) => <li>{n}</li>)}</ul>
+            <p class="placeholder-note">[Informasi profil desa menunggu konfirmasi dan dokumentasi.]</p>
+            <a class="text-link" href={`/kenali-desa/${item.id}/`}>Baca profil lengkap <span>↗</span></a>
+          </div>
+        </section>
+      ))}
+    </div>
+    <section class="note-panel">
+      <p class="eyebrow">CATATAN EDITORIAL</p>
+      <p>Contoh kegiatan yang akan didokumentasikan mencakup BUMDesa peternakan ayam petelur, tradisi Besik desa dan gunungan, edukasi warga, serta pengelolaan sampah. Penempatan setiap cerita pada desa tertentu akan mengikuti data yang telah diverifikasi.</p>
+    </section>
+  </div>
+</BaseLayout>

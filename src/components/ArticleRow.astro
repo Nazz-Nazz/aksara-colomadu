@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+import { formatDate } from '../data/site';
+interface Props { artikel: CollectionEntry<'artikel'>; featured?: boolean; compact?: boolean; }
+const { artikel, featured = false, compact = false } = Astro.props;
+const words = artikel.body?.trim().split(/\s+/).filter(Boolean).length ?? 0;
+const minutes = Math.max(1, Math.ceil(words / 200));
+---
+<article class={`article-row ${featured ? 'article-featured' : ''} ${compact ? 'article-compact' : ''}`} data-artikel data-kategori={artikel.data.kategori} data-desa={artikel.data.desa}>
+  <a href={`/tulisan/${artikel.id}/`} class="article-image-link" aria-label={`Baca ${artikel.data.judul}`}>
+    <Photo src={artikel.data.fotoSampul} alt={artikel.data.judul} label="Foto dokumentasi artikel" aspect={featured ? 'wide' : 'landscape'} />
+  </a>
+  <div class="article-copy">
+    <div class="article-kicker"><span>{artikel.data.kategori}</span><span>{minutes} menit baca</span></div>
+    <h3><a href={`/tulisan/${artikel.id}/`}>{artikel.data.judul}</a></h3>
+    {!compact && <p class="article-excerpt">{artikel.data.ringkasan}</p>}
+    <div class="meta-line"><span>{artikel.data.penulis}</span><i>·</i><span>{artikel.data.jurusan}</span><i>·</i><span>{artikel.data.subunit}</span><i>·</i><span>{artikel.data.tanggal ? formatDate(artikel.data.tanggal) : '[Tanggal Publikasi]'}</span></div>
+  </div>
+</article>

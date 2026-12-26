@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleRow from '../../components/ArticleRow.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const artikel = (await getCollection('artikel', ({ data }) => data.status === 'siap-terbit'))
+  .sort((a, b) => (b.data.tanggal?.valueOf() ?? 0) - (a.data.tanggal?.valueOf() ?? 0));
+const kategori = [...new Set(artikel.map((i) => i.data.kategori))].sort();
+const desa = [...new Set(artikel.map((i) => i.data.desa))].sort();
+---
+<BaseLayout title="Tulisan" description="Cerita, gagasan, dan pembelajaran yang ditulis dari pengalaman di lapangan.">
+  <div class="container page-shell">
+    <div class="page-intro">
+      <p class="eyebrow">JURNAL LAPANGAN AKSARA</p>
+      <h1>Tulisan</h1>
+      <p class="page-intro-description">Cerita, gagasan, dan pembelajaran yang ditulis dari pengalaman di lapangan.</p>
+    </div>
+    <form class="filters-bar article-filters" id="filter-artikel">
+      <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Cari cerita atau topik..." aria-label="Cari artikel" /></label>
+      <div class="filter-select-wrap"><label for="f-kategori">Kategori</label>
+        <select id="f-kategori" name="kategori"><option value="">Semua</option>{kategori.map((k) => <option value={k}>{k}</option>)}</select></div>
+      <div class="filter-select-wrap"><label for="f-desa">Desa</label>
+        <select id="f-desa" name="desa"><option value="">Semua Desa</option>{desa.map((d) => <option value={d}>{d}</option>)}</select></div>
+    </form>
+    <div class="results-line"><span id="jumlah-artikel">{artikel.length} tulisan</span><span>Urutan: terbaru</span></div>
+    <div class="article-list" id="daftar-artikel">{artikel.map((item) => <ArticleRow artikel={item} />)}</div>
+    <div class="empty-state" id="artikel-kosong" hidden>
+      <p class="eyebrow">TIDAK ADA HASIL</p><h2>Belum ada tulisan yang cocok</h2><p>Coba kata kunci atau kategori lain.</p>
+    </div>
+  </div>
+  <script>
+    const form = document.querySelector('#filter-artikel');
+    const rows = [...document.querySelectorAll('[data-artikel]')];
+    const empty = document.querySelector('#artikel-kosong');
+    const count = document.querySelector('#jumlah-artikel');
+    form?.addEventListener('input', () => {
+      const data = new FormData(form);
+      const q = String(data.get('q') || '').toLowerCase();
+      const kategori = String(data.get('kategori') || '');
+      const desa = String(data.get('desa') || '');
+      let visible = 0;
+      for (const row of rows) {
+        const match = (!q || row.textContent.toLowerCase().includes(q)) && (!kategori || row.dataset.kategori === kategori) && (!desa || row.dataset.desa === desa);
+        row.hidden = !match;
+        if (match) visible += 1;
+      }
+      empty.hidden = visible !== 0;
+      count.textContent = `${visible} tulisan`;
+    });
+    form?.addEventListener('submit', (e) => e.preventDefault());
+  </script>
+</BaseLayout>

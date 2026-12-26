@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import Photo from '../../components/Photo.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../data/site';
+const entries = (await getCollection('arsip')).sort((a, b) => a.data.tanggal.valueOf() - b.data.tanggal.valueOf());
+const rendered = await Promise.all(entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })));
+const desa = [...new Set(entries.map((e) => e.data.desa))].sort();
+const kategori = [...new Set(entries.map((e) => e.data.kategori))].sort();
+const minggu = [...new Set(entries.map((e) => e.data.mingguKe))].sort((a, b) => a - b);
+---
+<BaseLayout title="Arsip Kegiatan" description="Jejak proses, pertemuan, dan pembelajaran selama perjalanan KKN.">
+  <div class="container page-shell">
+    <div class="page-intro">
+      <p class="eyebrow">CATATAN KRONOLOGIS</p>
+      <h1>Arsip kegiatan</h1>
+      <p class="page-intro-description">Jejak proses, pertemuan, dan pembelajaran selama perjalanan KKN.</p>
+    </div>
+    <form class="archive-filters" id="filter-arsip">
+      <div class="filter-select-wrap"><label for="f-minggu">Minggu</label>
+        <select id="f-minggu" name="minggu"><option value="">Semua Minggu</option>{minggu.map((m) => <option value={m}>Minggu {m}</option>)}</select></div>
+      <div class="filter-select-wrap"><label for="f-desa">Desa</label>
+        <select id="f-desa" name="desa"><option value="">Semua Desa</option>{desa.map((d) => <option value={d}>{d}</option>)}</select></div>
+      <div class="filter-select-wrap"><label for="f-kategori">Kategori</label>
+        <select id="f-kategori" name="kategori"><option value="">Semua Kategori</option>{kategori.map((k) => <option value={k}>{k}</option>)}</select></div>
+      <button class="reset-button" type="button" id="reset-arsip">Atur ulang</button>
+    </form>
+    <div class="archive-list" id="daftar-arsip">
+      {rendered.map(({ entry, Content }) => (
+        <article class="archive-entry" data-arsip data-minggu={entry.data.mingguKe} data-desa={entry.data.desa} data-kategori={entry.data.kategori}>
+          <div class="archive-entry-marker"><span>{String(entry.data.mingguKe).padStart(2, '0')}</span></div>
+          <div class="archive-entry-content">
+            <div class="archive-entry-meta"><span>MINGGU {entry.data.mingguKe}</span><span>{formatDate(entry.data.tanggal)}</span></div>
+            <div class="archive-entry-layout">
+              <div>
+                <h2>{entry.data.judul}</h2>
+                <div class="archive-entry-body"><Content /></div>
+                <div class="archive-tags"><span>{entry.data.desa === 'Belum ditentukan' ? '[Desa]' : `Desa ${entry.data.desa}`}</span><span>{entry.data.kategori}</span></div>
+                {entry.data.prokerTerkait && <a class="text-link" href={`/program-kerja/${entry.data.prokerTerkait}/`}>Program terkait <span>↗</span></a>}
+                {entry.data.artikelTerkait && <> <a class="text-link" href={`/tulisan/${entry.data.artikelTerkait}/`}>Artikel terkait <span>↗</span></a></>}
+              </div>
+              <Photo src={entry.data.foto} label={`Dokumentasi Minggu ${entry.data.mingguKe}`} aspect="landscape" alt={entry.data.judul} caption={entry.data.keteranganFoto} />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="empty-state" id="arsip-kosong" hidden>
+      <p class="eyebrow">TIDAK ADA HASIL</p><h2>Belum ada arsip yang sesuai</h2>
+      <p>Atur ulang filter untuk melihat seluruh arsip.</p>
+    </div>
+    <p class="catalog-footnote">Arsip Minggu 1–7 disiapkan sebagai struktur awal. Tanggal, ringkasan, desa, kategori, dan foto perlu diperbarui sesuai dokumentasi aktual.</p>
+  </div>
+  <script>
+    const form = document.querySelector('#filter-arsip');
+    const rows = [...document.querySelectorAll('[data-arsip]')];
+    const empty = document.querySelector('#arsip-kosong');
+    function apply() {
+      const data = new FormData(form);
+      const minggu = String(data.get('minggu') || '');
+      const desa = String(data.get('desa') || '');
+      const kategori = String(data.get('kategori') || '');
+      let visible = 0;
+      for (const row of rows) {
+        const match = (!minggu || row.dataset.minggu === minggu) && (!desa || row.dataset.desa === desa) && (!kategori || row.dataset.kategori === kategori);
+        row.hidden = !match;
+        if (match) visible += 1;
+      }
+      empty.hidden = visible !== 0;
+    }
+    form?.addEventListener('input', apply);
+    form?.addEventListener('submit', (e) => e.preventDefault());
+    document.querySelector('#reset-arsip')?.addEventListener('click', () => { form.reset(); apply(); });
+  </script>
+</BaseLayout>

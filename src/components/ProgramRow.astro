@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { program: CollectionEntry<'proker'>; }
+const { program } = Astro.props;
+const statusClass = program.data.status.toLowerCase().replace(/\s+/g, '-');
+---
+<article class="program-row" data-proker data-pilar={program.data.pilar} data-desa={program.data.desa} data-status={program.data.status} data-jenis={program.data.jenis}>
+  <div class="program-row-main">
+    <p class="eyebrow">{program.data.pilar !== '-' ? program.data.pilar : program.data.jenis}</p>
+    <h3><a href={`/program-kerja/${program.id}/`}>{program.data.judul}</a></h3>
+    <p>{program.data.ringkasan}</p>
+  </div>
+  <div class="program-row-meta">
+    <span>{program.data.desa === 'Belum ditentukan' ? '[Desa]' : `Desa ${program.data.desa}`}</span>
+    <span class={`status status-${statusClass}`}>{program.data.status}</span>
+    <a class="row-arrow" href={`/program-kerja/${program.id}/`} aria-label={`Detail ${program.data.judul}`}>↗</a>
+  </div>
+</article>
