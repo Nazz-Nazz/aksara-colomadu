@@ -529,3 +529,32 @@ h1, h2, h3 { text-wrap: balance; }
 .about-logo { width: min(280px, 70vw); height: auto; }
 .symbol-image { width: 100%; max-width: 170px; height: auto; display: block; margin: 4px 0 14px; }
 @media (max-width: 780px) { .brand-logo { width: 38px; height: 38px; } }
+
+/* Filosofi logo: kartu alam dua zona */
+.section-symbols { position: relative; margin-top: 28px; padding: 64px 34px 54px; border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, #e8f3f1 0%, #f7f6f1 46%, #eef4e4 100%); }
+.section-symbols::before { content: ""; position: absolute; inset: auto -10% -120px -10%; height: 240px; border-radius: 50% 50% 0 0; background: radial-gradient(ellipse at 30% 0%, rgba(94,139,62,.28), rgba(94,139,62,0) 62%), radial-gradient(ellipse at 78% 0%, rgba(69,102,79,.30), rgba(69,102,79,0) 60%); pointer-events: none; }
+.section-symbols > * { position: relative; }
+.symbol-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; border: none; }
+.symbol-cell { padding: 0; background: #fffdf7; border: 1px solid rgba(69,102,79,.16); border-radius: 18px; overflow: hidden; box-shadow: 0 14px 34px rgba(48,74,56,.10); transition: transform .35s ease, box-shadow .35s ease; }
+.symbol-cell + .symbol-cell { border-left: 1px solid rgba(69,102,79,.16); padding-left: 0; }
+.symbol-cell:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(48,74,56,.16); }
+.symbol-scene { position: relative; height: 148px; overflow: visible; }
+.symbol-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.symbol-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,40,28,.05), rgba(20,40,28,.28)); }
+.tone-cerobong .symbol-photo { object-position: center 38%; }
+.tone-matahari .symbol-photo { object-position: center 30%; filter: saturate(1.15) sepia(.18); }
+.tone-cakrawala .symbol-photo { object-position: center 22%; filter: saturate(1.05) hue-rotate(-6deg); }
+.tone-kuncup .symbol-photo { object-position: center 35%; filter: saturate(1.12); }
+.tone-kontur .symbol-photo { object-position: center 78%; filter: saturate(1.18); }
+.symbol-number { position: absolute; z-index: 2; top: 12px; left: 14px; color: #fff; font-size: 11px; letter-spacing: .16em; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.symbol-badge { position: absolute; z-index: 2; left: 16px; bottom: -30px; width: 64px; height: 64px; border-radius: 50%; background: #fff; border: 3px solid #fffdf7; box-shadow: 0 8px 20px rgba(48,74,56,.22); overflow: hidden; display: grid; place-items: center; }
+.symbol-badge .symbol-image { width: 100%; height: 100%; max-width: none; object-fit: cover; margin: 0; mix-blend-mode: normal; }
+.symbol-body { padding: 44px 18px 22px; }
+.symbol-cell h3 { margin: 0 0 8px; font-size: 20px; }
+.tone-cerobong h3 { color: #a85a24; } .tone-matahari h3 { color: #9a7414; } .tone-cakrawala h3 { color: #3d7f96; } .tone-kuncup h3 { color: #b94f71; } .tone-kontur h3 { color: #4a7030; }
+.symbol-cell p { font-size: 12.5px; line-height: 1.65; }
+.about-lead-mark { background: linear-gradient(160deg, #fdf6df, #eef4e4); border-radius: 22px; }
+@media (max-width: 1100px) { .symbol-strip { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .section-symbols { padding: 44px 18px 38px; border-radius: 20px; } .symbol-strip { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .symbol-strip { grid-template-columns: 1fr; } .symbol-scene { height: 170px; } }
+@media (prefers-reduced-motion: reduce) { .symbol-cell { transition: none; } .symbol-cell:hover { transform: none; } }

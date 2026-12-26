@@ -3,6 +3,13 @@ import Photo from '../components/Photo.astro';
 import SectionHead from '../components/SectionHead.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { logoPhilosophy, site } from '../data/site';
+const symbolScenes = [
+  { photo: '/images/desa/de-tjolomadoe.jpg', tone: 'cerobong' },
+  { photo: '/images/desa/ngasem-sawah.jpg', tone: 'matahari' },
+  { photo: '/images/desa/bolon-sawah.jpg', tone: 'cakrawala' },
+  { photo: '/images/artikel/gunungan-grebeg.jpg', tone: 'kuncup' },
+  { photo: '/images/desa/ngasem-sawah.jpg', tone: 'kontur' },
+];
 ---
 <BaseLayout title="Tentang Aksara" description="Tentang tim KKN Aksara Colomadu, tema pengabdian, dan filosofi logonya.">
   <div class="container page-shell about-shell">
@@ -27,7 +34,14 @@ import { logoPhilosophy, site } from '../data/site';
       <SectionHead eyebrow="MAKNA IDENTITAS" title="Lima elemen, satu cerita" />
       <div class="symbol-strip">
         {logoPhilosophy.map((item, i) => (
-          <div class="symbol-cell"><span>{String(i + 1).padStart(2, '0')}</span><img class="symbol-image" src={item.image} alt={`Elemen logo: ${item.name}`} loading="lazy" width="480" height="480" /><h3>{item.name}</h3><p>{item.meaning}</p></div>
+          <article class={`symbol-cell tone-${symbolScenes[i].tone}`}>
+            <div class="symbol-scene">
+              <img class="symbol-photo" src={symbolScenes[i].photo} alt="" loading="lazy" />
+              <span class="symbol-number">{String(i + 1).padStart(2, '0')}</span>
+              <span class="symbol-badge"><img class="symbol-image" src={item.image} alt={`Elemen logo: ${item.name}`} loading="lazy" width="480" height="480" /></span>
+            </div>
+            <div class="symbol-body"><h3>{item.name}</h3><p>{item.meaning}</p></div>
+          </article>
         ))}
       </div>
     </section>
