@@ -6,9 +6,11 @@ jurusan: "[Program Studi]"
 subunit: "[Subunit]"
 kategori: "Edukasi Warga"
 desa: "Belum ditentukan"
-keteranganFoto: "Ilustrasi dokumentasi pengembangan kanal informasi — [Tanggal]. Foto: [Kredit Foto]"
+keteranganFoto: "Foto ilustrasi: kotak suara Pemilu 2024. Bukan dokumentasi Pilkades setempat."
 prokerTerkait: "website-informasi-pilkades"
 status: "siap-terbit"
+fotoSampul: "/images/artikel/pilkades-kotak-suara.jpg"
+kreditFoto: "Faldi00 / Wikimedia Commons (CC BY-SA 4.0)"
 ---
 
 ## Informasi publik yang dapat dipercaya

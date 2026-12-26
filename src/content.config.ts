@@ -23,6 +23,7 @@ const artikel = defineCollection({
     tanggal: z.coerce.date().optional(),
     fotoSampul: z.string().optional(),
     keteranganFoto: z.string().optional(),
+    kreditFoto: z.string().optional(),
     prokerTerkait: z.string().optional(),
     status: z.enum(['draf', 'siap-terbit']).default('draf'),
   }),
@@ -48,6 +49,7 @@ const proker = defineCollection({
     status: z.enum(['Direncanakan', 'Berjalan', 'Selesai', 'Belum ditentukan']).default('Direncanakan'),
     fotoSampul: z.string().optional(),
     keteranganFoto: z.string().optional(),
+    kreditFoto: z.string().optional(),
   }),
 });
 
@@ -67,6 +69,7 @@ const arsip = defineCollection({
     ]),
     foto: z.string().optional(),
     keteranganFoto: z.string().optional(),
+    kreditFoto: z.string().optional(),
     prokerTerkait: z.string().optional(),
     artikelTerkait: z.string().optional(),
   }),
@@ -79,6 +82,7 @@ const profilDesa = defineCollection({
     ringkasan: z.string().max(240),
     fotoSampul: z.string().optional(),
     keteranganFoto: z.string().optional(),
+    kreditFoto: z.string().optional(),
     fakta: z
       .array(
         z.object({

@@ -6,9 +6,11 @@ jurusan: "[Program Studi]"
 subunit: "[Subunit]"
 kategori: "Cerita Desa"
 desa: "Belum ditentukan"
-keteranganFoto: "Tradisi Besik desa dan gunungan — [Lokasi dan tanggal]. Foto: [Kredit Foto]"
+keteranganFoto: "Foto ilustrasi: gunungan Kakung pada Grebeg Mulud di Yogyakarta. Bukan dokumentasi Besik desa."
 prokerTerkait: "desain-gunungan-besik-desa"
 status: "siap-terbit"
+fotoSampul: "/images/artikel/gunungan-grebeg.jpg"
+kreditFoto: "RaFaDa20631 / Wikimedia Commons (CC BY-SA 4.0)"
 ---
 
 ## Tradisi sebagai ruang perjumpaan

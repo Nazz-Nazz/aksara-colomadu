@@ -12,6 +12,9 @@ fakta:
     nilai: "[Belum dilengkapi]"
   - label: "Potensi desa"
     nilai: "[Belum dilengkapi]"
+fotoSampul: "/images/desa/ngasem-sawah.jpg"
+keteranganFoto: "Foto ilustrasi: sawah berteras di Jawa Barat. Bukan dokumentasi Desa Ngasem."
+kreditFoto: "nopayik / Pexels"
 ---
 
 ## Tentang Ngasem

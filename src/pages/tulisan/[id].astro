@@ -31,7 +31,7 @@ const tanggal = item.data.tanggal ? formatDate(item.data.tanggal) : '[Tanggal Pu
           <div class="author-date"><span>{tanggal}</span><span>{minutes} menit baca</span></div>
         </div>
       </header>
-      <Photo src={item.data.fotoSampul} label="Foto sampul artikel" aspect="wide" alt={item.data.judul} caption={item.data.keteranganFoto} />
+      <Photo src={item.data.fotoSampul} label="Foto sampul artikel" aspect="wide" alt={item.data.judul} caption={item.data.keteranganFoto} credit={item.data.kreditFoto} />
       <div class="article-body-layout">
         <aside class="article-side-note">
           <span class="eyebrow">INFORMASI</span>

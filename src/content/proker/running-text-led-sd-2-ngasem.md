@@ -7,6 +7,9 @@ jenis: "Pokok Non-Tema"
 pilar: "-"
 desa: "Ngasem"
 status: "Direncanakan"
+fotoSampul: "/images/artikel/running-text-led.jpg"
+keteranganFoto: "Foto ilustrasi: papan informasi LED dot-matrix. Bukan dokumentasi perangkat di sekolah."
+kreditFoto: "N509FZ / Wikimedia Commons (CC BY-SA 4.0)"
 ---
 
 ## Latar belakang

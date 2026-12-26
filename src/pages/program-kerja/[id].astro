@@ -30,7 +30,7 @@ const statusClass = item.data.status.toLowerCase().replace(/\s+/g, '-');
         <span>{item.data.desa === 'Belum ditentukan' ? '[Desa terkait]' : `Desa ${item.data.desa}`}</span>
       </div>
     </div>
-    <Photo src={item.data.fotoSampul} label="Foto dokumentasi program" aspect="wide" alt={item.data.judul} caption={item.data.keteranganFoto || 'Dokumentasi program — [Keterangan dan tanggal].'} credit="[Kredit Foto]" />
+    <Photo src={item.data.fotoSampul} label="Foto dokumentasi program" aspect="wide" alt={item.data.judul} caption={item.data.keteranganFoto || 'Dokumentasi program — [Keterangan dan tanggal].'} credit={item.data.kreditFoto} />
     <div class="program-detail-content">
       <div class="program-detail-main article-body"><Content /></div>
       <aside class="program-detail-aside">

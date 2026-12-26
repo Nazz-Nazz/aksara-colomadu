@@ -7,6 +7,9 @@ jenis: "Belum ditentukan"
 pilar: "Pengelolaan Sampah"
 desa: "Belum ditentukan"
 status: "Belum ditentukan"
+fotoSampul: "/images/proker/pilah-sampah.jpg"
+keteranganFoto: "Foto ilustrasi: wadah pilah sampah berlabel kertas, plastik, logam, dan kaca."
+kreditFoto: "cottonbro studio / Pexels"
 ---
 
 ## Latar belakang

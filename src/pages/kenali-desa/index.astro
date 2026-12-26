@@ -21,7 +21,7 @@ const notes: Record<string, string[]> = {
       {desa.map((item, i) => (
         <section class={`village-detail ${i % 2 ? 'village-detail-reverse' : ''}`} id={item.id}>
           <div class="village-detail-image">
-            <Photo src={item.data.fotoSampul} label={`Foto dokumentasi ${item.data.nama}`} aspect="wide" alt={item.data.nama} caption={item.data.keteranganFoto || `Dokumentasi ${item.data.nama} — [Keterangan dan tanggal].`} credit="[Kredit Foto]" />
+            <Photo src={item.data.fotoSampul} label={`Foto dokumentasi ${item.data.nama}`} aspect="wide" alt={item.data.nama} caption={item.data.keteranganFoto || `Dokumentasi ${item.data.nama} — [Keterangan dan tanggal].`} credit={item.data.kreditFoto} />
           </div>
           <div class="village-detail-copy">
             <p class="eyebrow">DESA {String(i + 1).padStart(2, '0')}</p>

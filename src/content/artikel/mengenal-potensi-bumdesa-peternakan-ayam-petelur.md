@@ -6,9 +6,11 @@ jurusan: "[Program Studi]"
 subunit: "[Subunit]"
 kategori: "Potensi & BUMDesa"
 desa: "Belum ditentukan"
-keteranganFoto: "Dokumentasi kegiatan peternakan ayam petelur — [Lokasi dan tanggal]. Foto: [Kredit Foto]"
+keteranganFoto: "Foto ilustrasi: ayam petelur di sarang dengan telur. Bukan dokumentasi BUMDesa."
 prokerTerkait: "website-profil-bumdesa"
 status: "siap-terbit"
+fotoSampul: "/images/artikel/bumdesa-ayam-petelur.jpg"
+kreditFoto: "Alison Burrell / Pexels"
 ---
 
 ## Melihat potensi dari dekat

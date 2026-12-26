@@ -6,9 +6,11 @@ jurusan: "[Program Studi]"
 subunit: "[Subunit]"
 kategori: "Edukasi Warga"
 desa: "Belum ditentukan"
-keteranganFoto: "Dokumentasi pembinaan tahsin di TPA — [Lokasi dan tanggal]. Foto: [Kredit Foto]"
+keteranganFoto: "Foto ilustrasi: membaca Al-Qur'an di masjid. Bukan dokumentasi TPA."
 prokerTerkait: "pembinaan-tahsin-tpa"
 status: "siap-terbit"
+fotoSampul: "/images/artikel/tahsin-quran.jpg"
+kreditFoto: "Thirdman / Pexels"
 ---
 
 ## Belajar bersama

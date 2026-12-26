@@ -7,6 +7,9 @@ jenis: "Pokok Tema"
 pilar: "Penggalian Potensi Desa"
 desa: "Colomadu"
 status: "Direncanakan"
+fotoSampul: "/images/artikel/gunungan-grebeg.jpg"
+keteranganFoto: "Foto ilustrasi: gunungan Kakung pada Grebeg Mulud di Yogyakarta. Bukan dokumentasi Besik desa."
+kreditFoto: "RaFaDa20631 / Wikimedia Commons (CC BY-SA 4.0)"
 ---
 
 ## Latar belakang

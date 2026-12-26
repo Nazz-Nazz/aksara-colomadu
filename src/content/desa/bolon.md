@@ -12,6 +12,9 @@ fakta:
     nilai: "[Belum dilengkapi]"
   - label: "Potensi desa"
     nilai: "[Belum dilengkapi]"
+fotoSampul: "/images/desa/bolon-sawah.jpg"
+keteranganFoto: "Foto ilustrasi: hamparan sawah di Pelabuhan Ratu, Jawa Barat. Bukan dokumentasi Desa Bolon."
+kreditFoto: "Tom Fisk / Pexels"
 ---
 
 ## Tentang Bolon

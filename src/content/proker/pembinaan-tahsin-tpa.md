@@ -7,6 +7,9 @@ jenis: "Pokok Tema"
 pilar: "Penggalian Potensi Desa"
 desa: "Colomadu"
 status: "Direncanakan"
+fotoSampul: "/images/artikel/tahsin-quran.jpg"
+keteranganFoto: "Foto ilustrasi: membaca Al-Qur'an di masjid. Bukan dokumentasi TPA."
+kreditFoto: "Thirdman / Pexels"
 ---
 
 ## Latar belakang

@@ -7,6 +7,9 @@ jenis: "Pokok Non-Tema"
 pilar: "-"
 desa: "Colomadu"
 status: "Direncanakan"
+fotoSampul: "/images/artikel/pilkades-kotak-suara.jpg"
+keteranganFoto: "Foto ilustrasi: kotak suara Pemilu 2024. Bukan dokumentasi Pilkades setempat."
+kreditFoto: "Faldi00 / Wikimedia Commons (CC BY-SA 4.0)"
 ---
 
 ## Latar belakang

@@ -23,7 +23,7 @@ const proker = (await getCollection('proker', ({ data }) => data.desa === namaDe
       <h1>{item.data.nama}</h1>
       <p class="page-intro-description">{item.data.ringkasan}</p>
     </div>
-    <Photo src={item.data.fotoSampul} label={`Foto dokumentasi ${item.data.nama}`} aspect="wide" alt={item.data.nama} caption={item.data.keteranganFoto} />
+    <Photo src={item.data.fotoSampul} label={`Foto dokumentasi ${item.data.nama}`} aspect="wide" alt={item.data.nama} caption={item.data.keteranganFoto} credit={item.data.kreditFoto} />
     {item.data.fakta.length > 0 && (
       <dl class="meta-list">{item.data.fakta.map((f) => <div><dt>{f.label}</dt><dd>{f.nilai}</dd></div>)}</dl>
     )}

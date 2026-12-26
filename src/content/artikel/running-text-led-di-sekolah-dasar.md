@@ -6,9 +6,11 @@ jurusan: "[Program Studi]"
 subunit: "[Subunit]"
 kategori: "Edukasi Warga"
 desa: "Ngasem"
-keteranganFoto: "Dokumentasi perangkat running text LED — [Lokasi dan tanggal]. Foto: [Kredit Foto]"
+keteranganFoto: "Foto ilustrasi: papan informasi LED dot-matrix. Bukan dokumentasi perangkat di sekolah."
 prokerTerkait: "running-text-led-sd-2-ngasem"
 status: "siap-terbit"
+fotoSampul: "/images/artikel/running-text-led.jpg"
+kreditFoto: "N509FZ / Wikimedia Commons (CC BY-SA 4.0)"
 ---
 
 ## Informasi yang mudah dijangkau
