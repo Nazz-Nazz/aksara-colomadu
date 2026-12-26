@@ -750,3 +750,9 @@ input, select { border-radius: 6px; border-color: var(--line); background: #fff;
 .team-carousel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
 .team-carousel img.active { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .team-carousel img { transition: none; } }
+
+/* Crop foto tim lebih baik di desktop */
+.team-card-photo { height: 300px; }
+.team-card-photo img { object-position: center 18%; }
+.team-carousel img { object-position: center 15%; }
+@media (max-width: 860px) { .team-card-photo { height: 320px; } }
