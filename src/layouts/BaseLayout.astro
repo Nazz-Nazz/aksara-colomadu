@@ -42,8 +42,9 @@ const isActive = (href: string) => href.includes('#') ? false : href === '/' ? c
       </div>
     </header>
     <script is:inline>
-      // Navbar transparan hanya di Beranda desktop; tanpa JS tetap krem opak.
-      if (location.pathname === '/' && window.matchMedia('(min-width: 901px)').matches && window.scrollY < 24) {
+      // Navbar transparan hanya di Beranda desktop selama foto hero masih terlihat;
+      // tanpa JS tetap krem opak. Hero setinggi 100svh (min 640px) di belakang navbar.
+      if (location.pathname === '/' && window.matchMedia('(min-width: 901px)').matches && window.scrollY < Math.max(window.innerHeight, 640) - 69) {
         document.getElementById('site-header')?.classList.add('is-transparent');
       }
     </script>
@@ -76,11 +77,14 @@ const isActive = (href: string) => href.includes('#') ? false : href === '/' ? c
     </footer>
     <button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas" hidden><span aria-hidden="true">↑</span></button>
     <script>
-      // Navbar Beranda: transparan di atas hero, krem opak saat digulir.
+      // Navbar Beranda: transparan selama foto hero De Tjolomadoe masih terlihat,
+      // krem opak hanya setelah tepi bawah hero melewati bawah navbar.
       const headerEl = document.getElementById('site-header');
+      const heroEl = document.querySelector('.hero4g');
       const aturHeader = () => {
         const berandaDesktop = location.pathname === '/' && window.matchMedia('(min-width: 901px)').matches;
-        headerEl?.classList.toggle('is-transparent', berandaDesktop && window.scrollY < 24);
+        const heroMasihTerlihat = heroEl ? heroEl.getBoundingClientRect().bottom > (headerEl?.offsetHeight ?? 69) : window.scrollY < 24;
+        headerEl?.classList.toggle('is-transparent', berandaDesktop && heroMasihTerlihat);
       };
       window.addEventListener('scroll', aturHeader, { passive: true });
       window.addEventListener('resize', aturHeader);
