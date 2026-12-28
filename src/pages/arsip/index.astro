@@ -4,7 +4,7 @@ import Photo from '../../components/Photo.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Explore from '../../components/Explore.astro';
 import { getCollection, render } from 'astro:content';
-import { formatDate, perjalananMinggu } from '../../data/site';
+import { formatDate, perjalananMinggu, site } from '../../data/site';
 const arsip = (await getCollection('arsip')).sort((a,b) => a.data.tanggal.valueOf() - b.data.tanggal.valueOf());
 const rendered = await Promise.all(arsip.map(async e => ({ e, Content: (await render(e)).Content })));
 const daftarDesa = [...new Set([...arsip.map(e => e.data.desa), 'Ngasem'])];
@@ -31,7 +31,7 @@ const daftarDesa = [...new Set([...arsip.map(e => e.data.desa), 'Ngasem'])];
       <h2>Perjalanan pengabdian</h2>
       <div class="tabs" aria-label="Arsip per periode">
         <button type="button" aria-pressed="true">Seluruh Periode</button>
-        <button type="button" aria-pressed="false" disabled title="Arsip periode ini sedang disusun">Periode IV 2026–2027</button>
+        <button type="button" aria-pressed="false" disabled title="Arsip periode ini sedang disusun">{site.periodLabel}</button>
         <button type="button" aria-pressed="false" disabled title="Belum ada arsip sebelumnya">Arsip Sebelumnya</button>
       </div>
     </div>
@@ -105,7 +105,7 @@ const daftarDesa = [...new Set([...arsip.map(e => e.data.desa), 'Ngasem'])];
     <h2>Menelusuri arsip kegiatan</h2>
     <nav class="prev-next" aria-label="Navigasi arsip antar-periode">
       <div><p class="meta">← Periode Sebelumnya</p><p>Belum ada arsip periode sebelumnya.</p></div>
-      <div class="next"><p class="meta">Periode KKN</p><p>Periode IV · Desember 2026 – Februari 2027</p></div>
+      <div class="next"><p class="meta">Periode KKN</p><p>{site.periodLabel}</p></div>
     </nav>
   </section>
   <script>

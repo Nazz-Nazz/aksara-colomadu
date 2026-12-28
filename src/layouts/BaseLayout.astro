@@ -27,10 +27,10 @@ const isActive = (href: string) => href.includes('#') ? false : href === '/' ? c
   </head>
   <body>
     <a class="skip-link" href="#isi">Lewati ke isi</a>
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <div class="header-inner wrap">
         <a href="/" class="brand" aria-label="Aksara Colomadu, beranda">
-          <img src="/images/logo/logo-aksara.png" alt="" width="42" height="42" />
+          <img src="/images/logo/logo-aksara-84.png" alt="" width="42" height="42" />
           <span>Aksara Colomadu</span>
         </a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navigasi-utama"><span></span><span></span></button>
@@ -41,12 +41,18 @@ const isActive = (href: string) => href.includes('#') ? false : href === '/' ? c
         </nav>
       </div>
     </header>
+    <script is:inline>
+      // Navbar transparan hanya di Beranda desktop; tanpa JS tetap krem opak.
+      if (location.pathname === '/' && window.matchMedia('(min-width: 901px)').matches && window.scrollY < 24) {
+        document.getElementById('site-header')?.classList.add('is-transparent');
+      }
+    </script>
     <main id="isi"><slot /></main>
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <a href="/" class="brand"><img src="/images/logo/logo-aksara.png" alt="" width="42" height="42" /><span>Aksara Colomadu</span></a>
+            <a href="/" class="brand"><img src="/images/logo/logo-aksara-84.png" alt="" width="42" height="42" /><span>Aksara Colomadu</span></a>
             <p style="margin-top:16px">Jurnal dokumentasi warga dan arsip kegiatan KKN untuk Desa Ngasem dan Desa Bolon, Kecamatan Colomadu, Kabupaten Karanganyar, Jawa Tengah.</p>
             <p class="meta">{site.period}</p>
             <p class="meta footer-contact">Instagram: <a href={site.instagram}>{site.instagramHandle}</a><br /><a class="footer-email" href={`mailto:${site.email}`}>{site.email}</a></p>
@@ -70,6 +76,16 @@ const isActive = (href: string) => href.includes('#') ? false : href === '/' ? c
     </footer>
     <button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas" hidden><span aria-hidden="true">↑</span></button>
     <script>
+      // Navbar Beranda: transparan di atas hero, krem opak saat digulir.
+      const headerEl = document.getElementById('site-header');
+      const aturHeader = () => {
+        const berandaDesktop = location.pathname === '/' && window.matchMedia('(min-width: 901px)').matches;
+        headerEl?.classList.toggle('is-transparent', berandaDesktop && window.scrollY < 24);
+      };
+      window.addEventListener('scroll', aturHeader, { passive: true });
+      window.addEventListener('resize', aturHeader);
+      aturHeader();
+
       const toggle = document.getElementById('menu-toggle');
       const navEl = document.getElementById('navigasi-utama');
       toggle?.addEventListener('click', () => {

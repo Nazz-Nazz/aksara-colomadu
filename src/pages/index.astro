@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import { getCollection } from 'astro:content';
-import { formatDate } from '../data/site';
+import { formatDate, site } from '../data/site';
 const potensiTab = [
   { id: 'sawah-air', label: 'Sawah & Air', judul: 'Sawah & Air', meta: 'Ngasem & Bolon · Pertanian', teks: 'Bentang dataran rendah Colomadu bertumpu pada hamparan sawah produktif dan tata kelola saluran irigasi yang menjaga siklus tanam warga sepanjang tahun. Air menjadi ruang kerja bersama: saluran dibersihkan menjelang masa semai agar aliran ke petak-petak garapan tetap lancar.', foto: '/images/editorial/saluran-irigasi.jpg', alt: 'Saluran air di antara tanaman hijau', caption: 'Foto ilustrasi: perawatan saluran irigasi di Jawa Barat.', credit: 'Tom Fisk / Pexels', tautan: 'Telusuri ruang agraris', href: '/kenali-desa/#potensi' },
   { id: 'pertanian-umkm', label: 'Pertanian & UMKM', judul: 'Pertanian & UMKM', meta: 'Ngasem · Ekonomi warga', teks: 'Selain pangan pokok, ekonomi warga digerakkan oleh peternakan ayam petelur skala desa yang dikelola melalui BUMDesa, serta usaha pengolahan pangan dan kerajinan rumah tangga. Pengelolaan pakan, distribusi telur harian, dan olahan warga menjadi tulang punggung penghidupan sehari-hari.', foto: '/images/editorial/kandang-ayam.jpg', alt: 'Ayam petelur di kandang', caption: 'Foto ilustrasi: ayam petelur di kandang.', credit: 'Will Kirk / Pexels', tautan: 'Lihat aktivitas ekonomi', href: '/kenali-desa/#potensi' },
@@ -15,22 +15,34 @@ const arsip = (await getCollection('arsip')).sort((a,b) => a.data.tanggal.valueO
 const lead = artikel[0];
 ---
 <BaseLayout>
-  <div class="hero">
-  <section class="wrap page-head hero-copy">
-    <p class="eyebrow hero-eyebrow">Aksara Colomadu — Ngasem &amp; Bolon<span class="eyebrow-tail">, Colomadu</span></p>
-    <h1>Desa yang hidup, cerita yang dijaga.</h1>
+  <section class="hero4g" aria-label="Aksara Colomadu, jurnal Desa Ngasem dan Bolon">
+    <img class="hero4g-photo" src="/images/editorial/de-tjolomadoe-cerobong.jpg" srcset="/images/editorial/de-tjolomadoe-cerobong-800.jpg 800w, /images/editorial/de-tjolomadoe-cerobong.jpg 1600w" sizes="100vw" alt="Cerobong asap De Tjolomadoe menjulang di atas bangunan bekas Pabrik Gula Colomadu" fetchpriority="high" />
+    <div class="hero4g-wash" aria-hidden="true"></div>
+    <div class="hero4g-fade" aria-hidden="true"></div>
+    <div class="hero4g-center">
+      <p class="hero4g-eyebrow">Jurnal Desa Ngasem &amp; Bolon<span class="hero4g-eyebrow-tail"> — Colomadu, Karanganyar</span></p>
+      <div class="hero4g-lockup">
+        <img src="/images/logo/logo-aksara-356.webp" alt="" width="178" height="178" />
+        <h1>Aksara<br />Colomadu</h1>
+      </div>
+      <div class="hero4g-rule" aria-hidden="true"></div>
+      <p class="hero4g-judul">Desa yang hidup, cerita yang dijaga.</p>
+      <p class="hero4g-sub">KKN-PPM UGM Aksara Colomadu</p>
+      <p class="hero4g-periode">{site.periodLabel}</p>
+    </div>
+    <a class="hero4g-gulir" href="#dua-desa"><span>Gulir</span><span class="hero4g-gulir-line" aria-hidden="true"></span></a>
+    <p class="hero4g-caption">Cerobong asap De Tjolomadoe, bekas Pabrik Gula Colomadu — penanda sejarah yang menjadi bagian dari identitas Colomadu. Foto: Pinerineks / Wikimedia Commons (CC BY-SA 4.0)</p>
+  </section>
+
+  <section class="wrap hero-intro">
     <p class="standfirst">Ruang untuk mengenal desa, memahami potensi warganya, membaca cerita, dan menyimpan jejak kegiatan bersama.</p>
     <div class="cta-row">
       <a class="cta" href="/kenali-desa/">Kenali Desa <span aria-hidden="true">→</span></a>
       <a class="cta" href="/tulisan/">Baca Artikel Terbaru <span aria-hidden="true">→</span></a>
     </div>
   </section>
-  <div class="wrap hero-photo">
-    <Photo src="/images/editorial/de-tjolomadoe-cerobong.jpg" alt="Cerobong asap De Tjolomadoe menjulang di atas bangunan bekas Pabrik Gula Colomadu" caption="Cerobong asap De Tjolomadoe, bekas Pabrik Gula Colomadu — penanda sejarah yang menjadi bagian dari identitas Colomadu." credit="Pinerineks / Wikimedia Commons (CC BY-SA 4.0)" ratio="ratio-wide" position="62% center" />
-  </div>
-  </div>
 
-  <section class="wrap section">
+  <section class="wrap section" id="dua-desa">
     <h2>Dua desa, satu ruang hidup</h2>
     <p class="standfirst" style="margin:14px 0 40px">Ngasem dan Bolon memiliki lingkungan, aktivitas, dan cerita yang membentuk kehidupan masyarakat Colomadu.</p>
     <div class="grid-2">

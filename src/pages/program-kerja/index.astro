@@ -4,6 +4,7 @@ import Photo from '../../components/Photo.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Explore from '../../components/Explore.astro';
 import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
 const proker = await getCollection('proker');
 const unggulan = proker.find(p => p.id === 'website-profil-bumdesa') ?? proker[0];
 const kategori = ['Semua Kategori', ...new Set(proker.map(p => p.data.pilar !== '-' ? p.data.pilar : p.data.jenis))];
@@ -42,7 +43,7 @@ const kategori = ['Semua Kategori', ...new Set(proker.map(p => p.data.pilar !== 
         <dl class="program-meta" style="margin:20px 0">
           <div><dt>Desa</dt><dd>{unggulan.data.desa}</dd></div>
           <div><dt>Status</dt><dd class="status">{unggulan.data.status}</dd></div>
-          <div><dt>Periode</dt><dd>Periode IV 2026–2027</dd></div>
+          <div><dt>Periode</dt><dd>{site.periodLabel}</dd></div>
           <div><dt>Jenis</dt><dd>{unggulan.data.jenis}</dd></div>
         </dl>
         <a class="cta" href={`/program-kerja/${unggulan.id}/`}>Lihat detail program <span aria-hidden="true">→</span></a>
@@ -64,7 +65,7 @@ const kategori = ['Semua Kategori', ...new Set(proker.map(p => p.data.pilar !== 
         </div>
         <dl class="program-meta">
           <div><dt>Desa</dt><dd>{p.data.desa}</dd></div>
-          <div><dt>Periode</dt><dd>Periode IV 2026–2027</dd></div>
+          <div><dt>Periode</dt><dd>{site.periodLabel}</dd></div>
           <div><dt>Jenis</dt><dd>{p.data.jenis}</dd></div>
           <div><dt>Klaster</dt><dd>{p.data.klaster}</dd></div>
           <div><dt>Sasaran</dt><dd>[Sasaran program]</dd></div>

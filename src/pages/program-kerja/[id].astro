@@ -4,6 +4,7 @@ import Photo from '../../components/Photo.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Explore from '../../components/Explore.astro';
 import { getCollection, render } from 'astro:content';
+import { site } from '../../data/site';
 export async function getStaticPaths() {
   const proker = await getCollection('proker');
   return proker.map(p => ({ params: { id: p.id }, props: { p, proker } }));
@@ -24,7 +25,7 @@ const fotoUtama = p.id === 'website-profil-bumdesa'
     <dl class="meta-grid">
       <div><dt>Desa</dt><dd>{p.data.desa}</dd></div>
       <div><dt>Kategori</dt><dd>{p.data.pilar !== '-' ? p.data.pilar : p.data.jenis}</dd></div>
-      <div><dt>Periode KKN</dt><dd>Periode IV 2026–2027</dd></div>
+      <div><dt>Periode KKN</dt><dd>{site.periodLabel}</dd></div>
       <div><dt>Status</dt><dd class="status">{p.data.status}</dd></div>
     </dl>
   </section>
@@ -85,7 +86,7 @@ const fotoUtama = p.id === 'website-profil-bumdesa'
         <div><dt>Jenis</dt><dd>{p.data.jenis}</dd></div>
         <div><dt>Klaster</dt><dd>{p.data.klaster}</dd></div>
         <div><dt>Penanggung Jawab</dt><dd>{p.data.penanggungJawab}</dd></div>
-        <div><dt>Periode</dt><dd>Periode IV 2026–2027</dd></div>
+        <div><dt>Periode</dt><dd>{site.periodLabel}</dd></div>
         <div><dt>Status</dt><dd class="status">{p.data.status}</dd></div>
       </dl>
       <a class="cta" href="/program-kerja/">Kembali ke katalog program <span aria-hidden="true">→</span></a>

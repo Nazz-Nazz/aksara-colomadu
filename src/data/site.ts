@@ -1,10 +1,13 @@
+const periodLabel = 'Periode IV · Desember 2026 – Februari 2027';
+
 export const site = {
   name: 'Aksara Colomadu',
   tagline: 'Berkarya Beraksara, Aksara Colomadu',
   greeting: 'Sugeng Rawuh, Sobat Aksara!',
   description:
     'Arsip hidup Aksara Colomadu — cerita, potensi, program kerja, dan dokumentasi KKN-PPM UGM di Desa Ngasem dan Desa Bolon. Jurnal dan arsip digital KKN-PPM UGM Periode IV di Desa Ngasem dan Desa Bolon, Colomadu, Karanganyar.',
-  period: 'KKN-PPM UGM · Periode IV · Desember 2026 – Februari 2027',
+  period: `KKN-PPM UGM · ${periodLabel}`,
+  periodLabel,
   email: 'kknaksaracolomadu@gmail.com',
   instagram: 'https://www.instagram.com/aksara.colomadu/',
   instagramHandle: '@aksara.colomadu',
