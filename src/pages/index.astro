@@ -13,6 +13,7 @@ const artikel = (await getCollection('artikel')).filter(a => a.data.status === '
 const proker = await getCollection('proker');
 const arsip = (await getCollection('arsip')).sort((a,b) => a.data.tanggal.valueOf() - b.data.tanggal.valueOf());
 const lead = artikel[0];
+const jumlahDesa = (await getCollection('desa')).length;
 ---
 <BaseLayout>
   <section class="hero4g" aria-label="Aksara Colomadu, jurnal Desa Ngasem dan Bolon">
@@ -28,9 +29,9 @@ const lead = artikel[0];
       <div class="hero4g-rule" aria-hidden="true"></div>
       <p class="hero4g-judul">Desa yang hidup, cerita yang dijaga.</p>
       <p class="hero4g-meta">{site.period}</p>
+      <p class="hero4g-caption">Cerobong asap De Tjolomadoe, bekas Pabrik Gula Colomadu — penanda sejarah yang menjadi bagian dari identitas Colomadu. Foto: Pinerineks / Wikimedia Commons (CC BY-SA 4.0)</p>
     </div>
     <a class="hero4g-gulir" href="#dua-desa" aria-label="Gulir ke bagian dua desa"><svg width="20" height="32" viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" width="18" height="30" rx="9"/><line x1="10" y1="7" x2="10" y2="12" stroke-linecap="round"/></svg><span>Gulir</span></a>
-    <p class="hero4g-caption">Cerobong asap De Tjolomadoe, bekas Pabrik Gula Colomadu — penanda sejarah yang menjadi bagian dari identitas Colomadu. Foto: Pinerineks / Wikimedia Commons (CC BY-SA 4.0)</p>
   </section>
 
   <section class="wrap hero-intro">
@@ -41,7 +42,8 @@ const lead = artikel[0];
     </div>
   </section>
 
-  <section class="wrap section" id="dua-desa">
+  <section class="wrap section dua-desa" id="dua-desa">
+    <p class="chapter-eyebrow"><b>01</b> Mengenal Colomadu</p>
     <h2>Dua desa, satu ruang hidup</h2>
     <p class="standfirst" style="margin:14px 0 40px">Ngasem dan Bolon memiliki lingkungan, aktivitas, dan cerita yang membentuk kehidupan masyarakat Colomadu.</p>
     <div class="grid-2">
@@ -58,22 +60,29 @@ const lead = artikel[0];
         <a class="cta" href="/kenali-desa/bolon/">Jelajahi Desa Bolon <span aria-hidden="true">→</span></a>
       </article>
     </div>
+    <div class="numbers-band" aria-label="Ringkasan dalam angka">
+      <div><span class="n">{jumlahDesa}</span><span class="l">Desa</span></div>
+      <div><span class="n">{potensiTab.length}</span><span class="l">Potensi</span></div>
+      <div><span class="n">{proker.length}</span><span class="l">Program kerja</span></div>
+    </div>
   </section>
 
-  <section class="quiet">
+  <section class="quiet musim">
     <div class="wrap section grid-73">
       <Photo src="/images/editorial/tanam-padi.jpg" alt="Petani menanam bibit padi di sawah" caption="Foto ilustrasi: petani menanam bibit padi di lahan sawah." credit="Diana Indriany / Pexels" ratio="ratio-32" />
       <div>
-        <p class="eyebrow">Musim ini di desa</p>
+        <p class="eyebrow chapter-eyebrow-inline"><b>02</b> Musim ini di desa</p>
         <p class="meta" style="margin:12px 0">[Contoh] Catatan musim — tanggal dan kegiatan diganti catatan lapangan sebenarnya</p>
         <h2>[Contoh] Kerja Bakti Saluran Irigasi Menjelang Masa Tanam</h2>
         <p style="margin-top:16px">Warga bersama tim KKN membersihkan endapan lumpur dan rumput liar di sepanjang saluran air sawah. Aliran air yang lancar menjadi penentu utama kesiapan lahan sebelum benih mulai disemai.</p>
         <a class="cta" href="/arsip/">Lihat arsip kegiatan <span aria-hidden="true">→</span></a>
       </div>
     </div>
+    <div class="wrap"><blockquote class="musim-quote">Mendokumentasikan bukan hanya menyimpan peristiwa, tetapi juga memberi ruang bagi cerita untuk dipahami.<cite>Catatan dokumentasi Aksara Colomadu</cite></blockquote></div>
   </section>
 
   <section class="wrap section" id="potensi-beranda">
+    <p class="chapter-eyebrow"><b>03</b> Potensi desa</p>
     <div class="potensi-head">
       <span class="split-rule" aria-hidden="true"></span>
       <h2 style="font-size:44px">Potensi desa</h2>
@@ -135,7 +144,8 @@ const lead = artikel[0];
     </script>
   </section>
 
-  <section class="wrap section-tight">
+  <section class="wrap section-tight artikel-beranda">
+    <p class="chapter-eyebrow"><b>04</b> Cerita dari desa</p>
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap">
       <h2>Artikel terbaru</h2><a class="cta" href="/tulisan/">Semua artikel <span aria-hidden="true">→</span></a>
     </div>
@@ -152,19 +162,25 @@ const lead = artikel[0];
       </article>
     )}
     {artikel.slice(1,4).map(a => (
-      <article style="padding:24px 0;border-top:1px solid var(--line)">
-        <p class="cat">{a.data.kategori}</p>
-        <h3 style="margin:8px 0"><a href={`/tulisan/${a.id}/`} style="color:inherit">{a.data.judul}</a></h3>
-        <p>{a.data.ringkasan}</p>
-        <p class="meta">{a.data.penulis} · {a.data.tanggal ? formatDate(a.data.tanggal) : '[Tanggal publikasi]'}</p>
+      <article class="artikel-row">
+        {a.data.fotoSampul && <img class="thumb-only" src={a.data.fotoSampul} alt="" loading="lazy" />}
+        <div>
+          <p class="cat">{a.data.kategori}</p>
+          <h3 style="margin:8px 0"><a href={`/tulisan/${a.id}/`} style="color:inherit">{a.data.judul}</a></h3>
+          <p>{a.data.ringkasan}</p>
+          <p class="meta">{a.data.penulis} · {a.data.tanggal ? formatDate(a.data.tanggal) : '[Tanggal publikasi]'}</p>
+          {a.data.keteranganFoto && <p class="thumb-credit">{a.data.keteranganFoto} Foto: {a.data.kreditFoto}</p>}
+        </div>
       </article>
     ))}
   </section>
 
-  <section class="wrap section">
+  <section class="wrap section jejak">
+    <p class="chapter-eyebrow"><b>05</b> Jejak kegiatan KKN</p>
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:16px">
       <h2>Jejak kegiatan KKN</h2><a class="cta" href="/arsip/">Lihat arsip lengkap <span aria-hidden="true">→</span></a>
     </div>
+    <div class="jejak-list">
     {arsip.map(e => (
       <article class="entry no-photo">
         <div><p class="eyebrow">Minggu {String(e.data.mingguKe).padStart(2,'0')}</p><p class="meta">{formatDate(e.data.tanggal)}</p></div>
@@ -183,21 +199,28 @@ const lead = artikel[0];
       </div>
       <Photo src="/images/editorial/bumdes-pertemuan.jpg" alt="Pertemuan bersama pengelola BUMDesa Ngasem" caption="Pertemuan BUMDesa Ngasem, 27 Desember 2026." credit="Dokumentasi Aksara Colomadu" ratio="ratio-43" />
     </article>
+    </div>
   </section>
 
-  <section class="wrap section-tight">
+  <section class="wrap section-tight program-beranda">
+    <p class="chapter-eyebrow"><b>06</b> Program kerja</p>
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:16px">
       <h2>Program kerja</h2><a class="cta" href="/program-kerja/">Lihat seluruh program kerja <span aria-hidden="true">→</span></a>
     </div>
     {proker.slice(0,4).map(p => (
-      <article style="padding:24px 0;border-top:1px solid var(--line)">
-        <h3><a href={`/program-kerja/${p.id}/`} style="color:inherit">{p.data.judul}</a></h3>
-        <p class="meta" style="margin-top:8px">Desa {p.data.desa} · {p.data.pilar !== '-' ? p.data.pilar : p.data.jenis} · {p.data.jenis} · <span class="status">{p.data.status}</span></p>
+      <article class="program-row-beranda">
+        {p.data.fotoSampul && <img class="thumb-only" src={p.data.fotoSampul} alt="" loading="lazy" />}
+        <div>
+          <h3><a href={`/program-kerja/${p.id}/`} style="color:inherit">{p.data.judul}</a></h3>
+          <p class="meta" style="margin-top:8px">Desa {p.data.desa} · {p.data.pilar !== '-' ? p.data.pilar : p.data.jenis} · {p.data.jenis} · <span class="status">{p.data.status}</span></p>
+          {p.data.keteranganFoto && <p class="thumb-credit">{p.data.keteranganFoto} Foto: {p.data.kreditFoto}</p>}
+        </div>
       </article>
     ))}
   </section>
 
-  <section class="wrap section grid-73">
+  <section class="wrap section grid-73 tentang-beranda">
+    <p class="chapter-eyebrow"><b>07</b> Di balik jurnal ini</p>
     <Photo src="/images/editorial/bumdes-bersama.jpg" alt="Tim KKN bersama pengelola BUMDesa Ngasem" caption="Bersama pengelola BUMDesa Ngasem, 27 Desember 2026." credit="Dokumentasi Aksara Colomadu" ratio="ratio-32" />
     <div>
       <h2>Tentang Aksara Colomadu</h2>

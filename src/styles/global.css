@@ -239,7 +239,7 @@ figcaption .credit::before{content:""}
 .hero-intro .cta-row{margin-top:0}
 @media(min-width:901px){
 .hero4g{height:100svh;min-height:640px;margin-top:-69px;overflow:hidden;background:var(--paper)}
-.hero4g-photo{position:absolute;inset:0;height:100%;object-position:18% 46%;filter:saturate(1.17) contrast(1.06)}
+.hero4g-photo{position:absolute;inset:0;height:100%;object-fit:contain;object-position:center;background:var(--paper);filter:saturate(1.17) contrast(1.06)}
 .hero4g-wash{position:absolute;inset:0;background:radial-gradient(ellipse 540px 450px at 27% 42%,rgba(247,245,238,.93) 0%,rgba(247,245,238,.88) 38%,rgba(247,245,238,.46) 60%,rgba(247,245,238,.10) 80%,rgba(247,245,238,0) 100%),linear-gradient(90deg,rgba(247,245,238,.76) 0%,rgba(247,245,238,.58) 15%,rgba(247,245,238,.20) 28%,rgba(247,245,238,.04) 38%,rgba(247,245,238,0) 45%)}
 .hero4g-fade{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:linear-gradient(90deg,rgba(247,245,238,0) 40%,rgba(247,245,238,.18) 72%,rgba(247,245,238,.42) 100%),linear-gradient(180deg,rgba(247,245,238,0) 0%,rgba(247,245,238,.18) 48%,rgba(247,245,238,.44) 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 46%);mask-image:linear-gradient(180deg,transparent 0%,#000 46%)}
 .hero4g-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;padding:clamp(116px,16.7svh,150px) 48px 0 clamp(48px,6.7vw,96px)}
@@ -249,7 +249,7 @@ figcaption .credit::before{content:""}
 .hero4g-rule{margin-top:26px}
 .hero4g-judul{margin-top:20px;font-size:28px}
 .hero4g-meta{margin-top:16px;font-size:15.5px;white-space:nowrap}
-.hero4g-gulir{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;min-height:44px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--ink);text-shadow:0 0 6px rgba(247,245,238,.95),0 0 14px rgba(247,245,238,.92),0 1px 20px rgba(247,245,238,.9)}
+.hero4g-gulir{position:absolute;left:50%;bottom:128px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;min-height:44px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--ink);text-shadow:0 0 6px rgba(247,245,238,.95),0 0 14px rgba(247,245,238,.92),0 1px 20px rgba(247,245,238,.9)}
 .hero4g-gulir svg{display:block;filter:drop-shadow(0 0 5px rgba(247,245,238,.95)) drop-shadow(0 1px 8px rgba(247,245,238,.9))}
 .hero4g-gulir:hover{text-decoration:none}
 .hero4g-caption{position:absolute;right:0;bottom:0;margin:0;padding:10px 22px 14px;font-size:11.5px;font-weight:500;color:rgba(34,56,47,.85);max-width:640px;line-height:1.5;text-align:right;text-shadow:0 0 5px rgba(247,245,238,.95),0 0 12px rgba(247,245,238,.92),0 1px 18px rgba(247,245,238,.9)}
@@ -270,4 +270,86 @@ figcaption .credit::before{content:""}
 .hero-intro{padding:32px 0 0}
 .hero-intro .standfirst{font-size:18px}
 .hero-intro .cta-row{gap:8px 28px}
+}
+
+/* Ritme Beranda mobile 28 Des 2026: hero panel menumpang (varian B) + bab bernomor.
+   Desktop tidak berubah: elemen baru hanya tampil <=900px. */
+.chapter-eyebrow,.numbers-band,.musim-quote,.thumb-only,.thumb-credit{display:none}
+.artikel-row,.program-row-beranda{padding:24px 0;border-top:1px solid var(--line)}
+@media(max-width:900px){
+.chapter-eyebrow{display:block;font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--green);margin:0 0 14px}
+.chapter-eyebrow b{color:var(--clay-ink)}
+.chapter-eyebrow-inline b{color:var(--clay-ink)}
+/* Hero B: foto full-bleed, panel krem menumpang tepi bawah */
+.hero4g{padding:0}
+.hero4g-photo{height:428px;aspect-ratio:auto;object-position:64% 50%;border-radius:0;filter:saturate(1.14) contrast(1.05)}
+.hero4g-center{position:relative;z-index:2;margin:-48px 16px 0;background:var(--paper);border:1px solid var(--line);padding:24px 22px 20px}
+.hero4g-eyebrow{font-size:11px;letter-spacing:.24em}
+.hero4g-lockup{gap:13px;margin-top:11px}
+.hero4g-lockup img{width:60px;height:60px}
+.hero4g-lockup h1{font-size:40px}
+.hero4g-rule{width:100%;margin-top:16px}
+.hero4g-judul{margin-top:13px;font-size:20px}
+.hero4g-meta{margin-top:8px;font-size:12.5px}
+.hero4g-caption{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font-size:11px;line-height:1.5}
+.hero4g-gulir{order:4;display:flex;flex-direction:column;align-items:center;gap:5px;margin:18px auto 0;min-height:44px;padding:6px 16px;font-size:10.5px;font-weight:700;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--ink)}
+.hero4g-gulir:hover{text-decoration:none}
+.hero-intro{padding:28px 0 0}
+/* 01 Dua desa: judul sampul bab, panorama full-bleed, potret Bolon, angka besar */
+.dua-desa{padding-top:44px}
+.dua-desa>h2{font-size:44px;line-height:1.05}
+.dua-desa .grid-2{gap:36px}
+.dua-desa article:first-child figure.photo{margin-inline:-20px}
+.dua-desa article:first-child figure.photo img{aspect-ratio:21/9;border-radius:0}
+.dua-desa article:first-child figcaption{padding-inline:20px}
+.dua-desa article:last-child figure.photo img{aspect-ratio:4/5}
+.numbers-band{display:flex;background:var(--quiet);margin:44px -20px -48px;padding:22px 20px 26px}
+.numbers-band>div{flex:1}
+.numbers-band>div+div{border-left:1px solid var(--line);padding-left:18px}
+.numbers-band .n{display:block;font-family:var(--serif);font-size:50px;font-weight:600;line-height:1;color:var(--teal)}
+.numbers-band .l{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-top:6px}
+/* 02 Musim ini: band pale penuh, foto full-bleed, kutipan besar */
+.musim .grid-73{gap:24px}
+.musim figure.photo{margin-inline:-20px;order:2}
+.musim figure.photo img{aspect-ratio:3/2;border-radius:0}
+.musim figcaption{padding-inline:20px}
+.musim .grid-73>div{order:1}
+.musim-quote{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:24px;line-height:1.35;color:var(--teal);border-left:3px solid var(--clay);margin:28px 0 0;padding-left:20px}
+.musim-quote cite{display:block;font-family:var(--sans);font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:12px}
+/* 03 Potensi: foto panel full-bleed */
+#potensi-beranda .potensi-panel figure.photo{margin-inline:-20px}
+#potensi-beranda .potensi-panel figure.photo img{border-radius:0}
+#potensi-beranda .potensi-panel figcaption{padding-inline:20px}
+/* 04 Artikel + 06 Program: baris thumbnail */
+.artikel-row,.program-row-beranda{display:flex;gap:16px;padding:18px 0}
+.thumb-only{display:block;width:104px;height:104px;flex:none;object-fit:cover;border-radius:3px}
+.artikel-row h3,.program-row-beranda h3{font-size:19px;line-height:1.25}
+.artikel-row p:not(.cat):not(.meta):not(.thumb-credit){display:none}
+.thumb-credit{display:block;font-size:11px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+/* 05 Jejak kegiatan: band hijau gelap + garis waktu */
+.jejak{background:var(--teal);color:#F1EFE4;margin-inline:0;width:100%;padding-inline:20px}
+.jejak h2,.jejak h3,.jejak h3 a{color:#F7F5EE}
+.jejak p{color:#D8E4DC}
+.jejak .meta{color:#B9CFC2}
+.jejak .eyebrow{color:#A9CBB8}
+.jejak .chapter-eyebrow{color:#A9CBB8}
+.jejak .chapter-eyebrow b{color:#D9A05B}
+.jejak .cta{color:#F7F5EE}
+.jejak-list{border-left:1px solid rgba(247,245,238,.35);margin-left:6px;padding-left:26px}
+.jejak .entry{position:relative;border-top:0;padding:0 0 26px;gap:8px}
+.jejak .entry::before{content:"";position:absolute;left:-31px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--clay)}
+.jejak .entry figure.photo{margin:10px -20px 0 -52px}
+.jejak .entry figure.photo img{border-radius:0}
+.jejak .entry figcaption{color:#B9CFC2;padding-inline:20px}
+/* 07 Tentang: panorama full-bleed di atas */
+.tentang-beranda{gap:24px}
+.tentang-beranda .chapter-eyebrow{order:2;margin:0}
+.tentang-beranda figure.photo{order:1;margin-inline:-20px}
+.tentang-beranda figure.photo img{aspect-ratio:21/9;border-radius:0}
+.tentang-beranda figcaption{padding-inline:20px}
+.tentang-beranda>div{order:3}
+/* Footer ringkas mobile hanya di Beranda */
+body:has(.hero4g) .site-footer{margin-top:0;padding:36px 0 28px}
+body:has(.hero4g) .footer-grid{gap:28px}
+body:has(.hero4g) .footer-grid>div:nth-child(2),body:has(.hero4g) .footer-grid>div:nth-child(3){display:none}
 }
