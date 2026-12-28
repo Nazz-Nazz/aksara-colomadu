@@ -7,6 +7,7 @@ import { getCollection, render } from 'astro:content';
 import { formatDate, perjalananMinggu } from '../../data/site';
 const arsip = (await getCollection('arsip')).sort((a,b) => a.data.tanggal.valueOf() - b.data.tanggal.valueOf());
 const rendered = await Promise.all(arsip.map(async e => ({ e, Content: (await render(e)).Content })));
+const daftarDesa = [...new Set([...arsip.map(e => e.data.desa), 'Ngasem'])];
 ---
 <BaseLayout title="Kegiatan KKN">
   <Breadcrumb items={[{ label: 'Kegiatan KKN' }]} />
@@ -35,18 +36,35 @@ const rendered = await Promise.all(arsip.map(async e => ({ e, Content: (await re
       </div>
     </div>
     <h2 style="margin-top:40px">Catatan dari lapangan</h2>
+    <div class="filters">
+      <input type="search" id="cari-kegiatan" placeholder="Cari kegiatan" aria-label="Cari kegiatan" />
+      <label class="meta">Desa:
+        <select id="filter-desa-kegiatan" aria-label="Filter desa kegiatan">
+          <option>Semua Desa</option>
+          {daftarDesa.map(d => <option>{d}</option>)}
+        </select>
+      </label>
+      <label class="meta">Minggu:
+        <select id="filter-minggu-kegiatan" aria-label="Filter minggu kegiatan">
+          <option value="semua">Semua Minggu</option>
+          {perjalananMinggu.map(m => <option value={m.minggu}>Minggu {String(m.minggu).padStart(2,'0')}</option>)}
+        </select>
+      </label>
+    </div>
+    <p class="meta" id="jumlah-kegiatan" aria-live="polite"></p>
+    <p class="empty-note" id="kegiatan-kosong" hidden>Tidak ada kegiatan yang cocok dengan pencarian/filter ini.</p>
 
     {perjalananMinggu.map(m => {
       const entries = rendered.filter(({ e }) => e.data.mingguKe === m.minggu);
       return (
-        <section class="week" aria-label={`Minggu ${m.minggu}`}>
+        <section class="week" data-minggu-section={m.minggu} aria-label={`Minggu ${m.minggu}`}>
           <div class="week-head">
             <div><p class="eyebrow">Minggu {String(m.minggu).padStart(2,'0')}</p><p class="meta">[Tanggal Minggu {m.minggu}]</p></div>
             <div><h3>{m.judul}</h3><p style="margin-top:10px">{m.teks}</p></div>
           </div>
           {entries.length === 0 && <p class="empty-note" style="margin-left:0">Belum ada catatan terverifikasi untuk minggu ini. Catatan ditambahkan setelah kegiatan terdokumentasi.</p>}
           {entries.map(({ e, Content }) => (
-            <article class={e.data.foto ? 'entry' : 'entry no-photo'}>
+            <article class={e.data.foto ? 'entry' : 'entry no-photo'} data-kegiatan data-desa={e.data.desa} data-minggu={e.data.mingguKe} data-teks={`${e.data.judul} ${e.data.kategori} ${e.data.desa}`.toLowerCase()}>
               <div><p class="meta">{formatDate(e.data.tanggal)}</p><p class="status">[Contoh]</p></div>
               <div>
                 <h3>{e.data.judul}</h3>
@@ -59,7 +77,7 @@ const rendered = await Promise.all(arsip.map(async e => ({ e, Content: (await re
             </article>
           ))}
           {m.minggu === 1 && (
-            <article class="entry">
+            <article class="entry" data-kegiatan data-desa="Ngasem" data-minggu="1" data-teks="pertemuan dan diskusi bumdesa ngasem bumdesa">
               <div><p class="meta">27 Desember 2026</p><p class="status">Terlaksana</p></div>
               <div>
                 <h3>Pertemuan dan Diskusi BUMDesa Ngasem</h3>
@@ -90,5 +108,37 @@ const rendered = await Promise.all(arsip.map(async e => ({ e, Content: (await re
       <div class="next"><p class="meta">Periode KKN</p><p>Periode IV · Desember 2026 – Februari 2027</p></div>
     </nav>
   </section>
+  <script>
+    // Pencarian + filter Kegiatan: pola sama dengan Artikel/Program.
+    // Tanpa JS seluruh arsip tampil apa adanya.
+    const butirKegiatan = [...document.querySelectorAll('[data-kegiatan]')];
+    const cariKegiatan = document.getElementById('cari-kegiatan');
+    const desaKegiatan = document.getElementById('filter-desa-kegiatan');
+    const mingguKegiatan = document.getElementById('filter-minggu-kegiatan');
+    const kosongKegiatan = document.getElementById('kegiatan-kosong');
+    const jumlahKegiatan = document.getElementById('jumlah-kegiatan');
+    function renderKegiatan() {
+      const q = (cariKegiatan?.value ?? '').trim().toLowerCase();
+      const desa = desaKegiatan?.value ?? 'Semua Desa';
+      const minggu = mingguKegiatan?.value ?? 'semua';
+      const aktif = Boolean(q) || desa !== 'Semua Desa' || minggu !== 'semua';
+      let tampil = 0;
+      butirKegiatan.forEach((el) => {
+        const ok = (desa === 'Semua Desa' || el.dataset.desa === desa)
+          && (minggu === 'semua' || el.dataset.minggu === minggu)
+          && (!q || el.dataset.teks.includes(q));
+        el.style.display = ok ? '' : 'none';
+        if (ok) tampil++;
+      });
+      document.querySelectorAll('[data-minggu-section]').forEach((seksi) => {
+        const ada = [...seksi.querySelectorAll('[data-kegiatan]')].some((el) => el.style.display !== 'none');
+        seksi.style.display = (!aktif || ada) ? '' : 'none';
+      });
+      if (kosongKegiatan) kosongKegiatan.hidden = tampil > 0;
+      if (jumlahKegiatan) jumlahKegiatan.textContent = aktif ? `Menampilkan ${tampil} kegiatan` : '';
+    }
+    [cariKegiatan, desaKegiatan, mingguKegiatan].forEach((el) => el?.addEventListener('input', renderKegiatan));
+    renderKegiatan();
+  </script>
   <Explore title="Jelajahi cerita lainnya" links={[{label:'Artikel',href:'/tulisan/'},{label:'Program Kerja',href:'/program-kerja/'},{label:'Profil Desa',href:'/kenali-desa/'}]} />
 </BaseLayout>

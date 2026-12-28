@@ -4,5 +4,5 @@ const { src, alt, caption, credit, ratio = 'ratio-32', position } = Astro.props;
 ---
 <figure class="photo">
   <img class={ratio} src={src} alt={alt} loading="lazy" style={position ? `object-position:${position}` : undefined} />
-  {(caption || credit) && <figcaption><span>{caption}</span>{credit && <span class="credit">Foto: {credit}</span>}</figcaption>}
+  {(caption || credit) && <figcaption><span>{caption}</span>{credit && <>{' '}<span class="credit">Foto: {credit}</span></>}</figcaption>}
 </figure>

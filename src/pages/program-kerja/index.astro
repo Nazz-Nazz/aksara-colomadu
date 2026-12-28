@@ -34,7 +34,7 @@ const kategori = ['Semua Kategori', ...new Set(proker.map(p => p.data.pilar !== 
 
   <div class="wrap">
     <article class="lead-article" data-program data-desa={unggulan.data.desa} data-status={unggulan.data.status} data-kategori={unggulan.data.pilar !== '-' ? unggulan.data.pilar : unggulan.data.jenis} data-teks={`${unggulan.data.judul} ${unggulan.data.ringkasan}`.toLowerCase()}>
-      <Photo src="/images/editorial/bumdes-diskusi.jpg" alt="Diskusi bersama pengelola BUMDesa Ngasem" caption="Diskusi bersama pengelola BUMDesa Ngasem, 27 Desember 2026." credit="Dokumentasi Aksara Colomadu" ratio="ratio-32" />
+      <Photo src="/images/editorial/bumdes-diskusi.jpg" alt="Diskusi bersama pengelola BUMDesa Ngasem" caption="Diskusi bersama pengelola BUMDesa Ngasem, 27 Desember 2026." credit="Dokumentasi Aksara Colomadu" ratio="ratio-32" position="65% center" />
       <div>
         <p class="cat">{unggulan.data.pilar !== '-' ? unggulan.data.pilar : unggulan.data.jenis} · Program Unggulan</p>
         <h2><a href={`/program-kerja/${unggulan.id}/`} style="color:inherit">{unggulan.data.judul}</a></h2>

@@ -174,3 +174,57 @@ html.js-reveal [data-reveal]{opacity:1;transform:none;transition:none}
 .potensi-panel{grid-template-columns:1fr;gap:20px}
 .potensi-panel h3{font-size:26px}
 }
+
+/* Paket perbaikan UI/UX 28 Des 2026 (audit desktop + mobile 390px) */
+/* Anchor tidak tertutup header sticky */
+[id]{scroll-margin-top:92px}
+/* Judul besar: hindari kata yatim */
+h1,h2{text-wrap:balance}
+/* Tap target sekunder >=44px tanpa mengubah ritme visual */
+.brand{min-height:44px;padding:2px 0}
+.brand img{width:42px;height:42px}
+.breadcrumb{align-items:center;padding:12px 0 0}
+.breadcrumb a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 -4px}
+.footer-grid a{display:flex;align-items:center;min-height:44px;padding:10px 0}
+.footer-contact a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.footer-email{overflow-wrap:anywhere;word-break:break-word}
+h2 a,h3 a{display:inline-block;padding:10px 0;margin:-10px 0}
+.explore-links a{min-height:56px}
+/* Caption: kredit menyatu dengan spasi eksplisit dari komponen */
+figcaption .credit::before{content:""}
+/* Ikon menu mobile berubah jadi silang saat terbuka */
+.menu-toggle span{transition:transform .25s ease}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.menu-toggle span{transition:none}}
+/* Tombol kembali ke atas: tenang, mengikuti palet editorial */
+.back-to-top{position:fixed;right:20px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--teal);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 4px 16px rgba(30,43,38,.14);display:flex;align-items:center;justify-content:center}
+.back-to-top:hover{background:var(--quiet)}
+.back-to-top[hidden]{display:none}
+@media(max-width:900px){
+[id]{scroll-margin-top:86px}
+/* Hero mobile: foto cerobong paling atas, lalu eyebrow-judul-paragraf-CTA.
+   Satu DOM; urutan baca tetap judul dulu, visual saja yang berubah. */
+.hero{display:flex;flex-direction:column}
+.hero-copy{display:contents}
+.hero-photo{order:1;width:calc(100% - 40px);margin:20px auto 0}
+.hero-copy>*{width:calc(100% - 40px);margin-inline:auto}
+.hero-eyebrow{order:2;margin-top:28px}
+.hero-copy h1{order:3;font-size:32px;margin:12px auto 14px}
+.hero-copy .standfirst{order:4;font-size:18px}
+.hero-copy .cta-row{order:5;margin-top:20px;gap:8px 28px}
+.eyebrow-tail{display:none}
+/* Lingkaran tab aktif tidak terpotong tepi kiri tablist */
+.potensi-tab::before{left:0}
+/* Split-row selebar kolom konten, ritme margin seragam */
+.split-row,.split-row.flip{margin-inline:0}
+.split-media,.split-row.flip .split-media{padding:0}
+.split-media figure.photo img{border-radius:6px 6px 0 0}
+.split-media figcaption{padding:8px 20px 0}
+.split-text{padding:22px 20px 26px}
+.back-to-top{right:16px;bottom:16px}
+}
+@media(max-width:900px){
+/* Foto unggulan mobile: rasio lebih lebar agar subjek tepi tidak terpotong */
+.lead-article figure.photo img{aspect-ratio:16/9}
+}

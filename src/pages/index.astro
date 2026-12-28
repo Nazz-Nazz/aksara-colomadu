@@ -15,8 +15,9 @@ const arsip = (await getCollection('arsip')).sort((a,b) => a.data.tanggal.valueO
 const lead = artikel[0];
 ---
 <BaseLayout>
-  <section class="wrap page-head">
-    <p class="eyebrow">Aksara Colomadu — Ngasem &amp; Bolon, Colomadu</p>
+  <div class="hero">
+  <section class="wrap page-head hero-copy">
+    <p class="eyebrow hero-eyebrow">Aksara Colomadu — Ngasem &amp; Bolon<span class="eyebrow-tail">, Colomadu</span></p>
     <h1>Desa yang hidup, cerita yang dijaga.</h1>
     <p class="standfirst">Ruang untuk mengenal desa, memahami potensi warganya, membaca cerita, dan menyimpan jejak kegiatan bersama.</p>
     <div class="cta-row">
@@ -24,8 +25,9 @@ const lead = artikel[0];
       <a class="cta" href="/tulisan/">Baca Artikel Terbaru <span aria-hidden="true">→</span></a>
     </div>
   </section>
-  <div class="wrap">
+  <div class="wrap hero-photo">
     <Photo src="/images/editorial/de-tjolomadoe-cerobong.jpg" alt="Cerobong asap De Tjolomadoe menjulang di atas bangunan bekas Pabrik Gula Colomadu" caption="Cerobong asap De Tjolomadoe, bekas Pabrik Gula Colomadu — penanda sejarah yang menjadi bagian dari identitas Colomadu." credit="Pinerineks / Wikimedia Commons (CC BY-SA 4.0)" ratio="ratio-wide" position="62% center" />
+  </div>
   </div>
 
   <section class="wrap section">
@@ -128,7 +130,7 @@ const lead = artikel[0];
     </div>
     {lead && (
       <article class="lead-article">
-        <Photo src={lead.data.fotoSampul ?? '/images/editorial/saluran-irigasi.jpg'} alt="" caption={lead.data.keteranganFoto} credit={lead.data.kreditFoto} ratio="ratio-32" />
+        <Photo src={lead.data.fotoSampul ?? '/images/editorial/saluran-irigasi.jpg'} alt="" caption={lead.data.keteranganFoto} credit={lead.data.kreditFoto} ratio="ratio-32" position="center 18%" />
         <div>
           <p class="cat">{lead.data.kategori}</p>
           <h2><a href={`/tulisan/${lead.id}/`} style="color:inherit">{lead.data.judul}</a></h2>

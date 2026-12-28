@@ -27,7 +27,7 @@ const sisanya = artikel.slice(1);
   <div class="wrap" id="daftar-artikel">
     {lead && (
       <article class="lead-article" data-artikel data-kategori={lead.data.kategori} data-teks={`${lead.data.judul} ${lead.data.ringkasan} ${lead.data.kategori}`.toLowerCase()}>
-        <Photo src={lead.data.fotoSampul ?? ''} alt="" caption={lead.data.keteranganFoto} credit={lead.data.kreditFoto} ratio="ratio-32" />
+        <Photo src={lead.data.fotoSampul ?? ''} alt="" caption={lead.data.keteranganFoto} credit={lead.data.kreditFoto} ratio="ratio-32" position="center 18%" />
         <div>
           <p class="cat">{lead.data.kategori}</p>
           <h2><a href={`/tulisan/${lead.id}/`} style="color:inherit">{lead.data.judul}</a></h2>

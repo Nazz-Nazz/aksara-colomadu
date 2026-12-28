@@ -5,7 +5,7 @@ export const site = {
   description:
     'Arsip hidup Aksara Colomadu — cerita, potensi, program kerja, dan dokumentasi KKN-PPM UGM di Desa Ngasem dan Desa Bolon. Jurnal dan arsip digital KKN-PPM UGM Periode IV di Desa Ngasem dan Desa Bolon, Colomadu, Karanganyar.',
   period: 'KKN-PPM UGM · Periode IV · Desember 2026 – Februari 2027',
-  email: 'KKNAksaraColomadu@gmail.com',
+  email: 'kknaksaracolomadu@gmail.com',
   instagram: 'https://www.instagram.com/aksara.colomadu/',
   instagramHandle: '@aksara.colomadu',
   tiktokHandle: '@aksara.colomadu',
