@@ -1,43 +1,144 @@
 ---
-import { getCollection } from 'astro:content';
-import Photo from '../../components/Photo.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const desa = (await getCollection('desa')).sort((a, b) => a.data.nama.localeCompare(b.data.nama));
-// Urutan tampil: Ngasem lalu Bolon
-desa.sort((a, b) => (a.id === 'ngasem' ? -1 : b.id === 'ngasem' ? 1 : 0));
-const notes: Record<string, string[]> = {
-  ngasem: ['Profil dan karakter desa.', 'Potensi ekonomi dan kegiatan masyarakat.', 'Tradisi, lingkungan, dan inisiatif warga.'],
-  bolon: ['Profil dan karakter desa.', 'Potensi serta kegiatan masyarakat.', 'Praktik pengelolaan lingkungan.'],
+import Photo from '../../components/Photo.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Explore from '../../components/Explore.astro';
+import { getCollection, render } from 'astro:content';
+const desaList = (await getCollection('desa')).sort((a,b) => (a.id === 'ngasem' ? -1 : 1) - (b.id === 'ngasem' ? -1 : 1));
+const artikel = (await getCollection('artikel')).filter(a => a.data.status === 'siap-terbit');
+const fotoDesa: Record<string, {src:string;caption:string;credit:string}> = {
+  ngasem: { src: '/images/editorial/jalan-kampung.jpg', caption: 'Foto ilustrasi: koridor permukiman warga.', credit: 'Yusron El Jihan / Pexels' },
+  bolon: { src: '/images/editorial/saung-sawah.jpg', caption: 'Foto ilustrasi: batas permukiman dan lahan sawah terbuka di Kuningan, Jawa Barat.', credit: 'Ahmad Ropiq / Pexels' },
 };
+const potensiDesa: Record<string, {judul:string;teks:string}[]> = {
+  ngasem: [
+    { judul: 'Peternakan Ayam Petelur & BUMDesa', teks: 'Pengelolaan unit peternakan desa serta distribusi telur harian untuk kebutuhan warga dan pasar sekitar.' },
+    { judul: 'Pertanian Pangan & Irigasi', teks: 'Lahan sawah produktif yang ditopang perawatan saluran air bersama antar-petani.' },
+    { judul: 'UMKM Pangan Rumah Tangga', teks: 'Usaha kecil pengolahan makanan dan jasa harian yang dikelola keluarga di lingkungan RT.' },
+  ],
+  bolon: [
+    { judul: 'Sawah & Tata Kelola Air', teks: 'Sistem pengairan desa yang menopang pertanian padi dan palawija warga.' },
+    { judul: 'Tradisi & Budaya Komunitas', teks: 'Pelaksanaan tradisi Besik desa, penyusunan gunungan, dan pertemuan warga lintas generasi.' },
+    { judul: 'Pendidikan Non-Formal & Pemuda', teks: 'Kegiatan belajar sore di mushola dan keterlibatan pemuda dalam kegiatan sosial desa.' },
+  ],
+};
+const rendered = await Promise.all(desaList.map(async d => ({ d, Content: (await render(d)).Content })));
 ---
-<BaseLayout title="Kenali Desa" description="Mengenal Desa Ngasem dan Desa Bolon, Kecamatan Colomadu, Kabupaten Karanganyar.">
-  <div class="container page-shell">
-    <div class="page-intro">
-      <p class="eyebrow">NGASEM &amp; BOLON · COLOMADU</p>
-      <h1>Kenali desa</h1>
-      <p class="page-intro-description">Mengenal lebih dekat ruang hidup, potensi, tradisi, dan masyarakat di Colomadu.</p>
+<BaseLayout title="Profil Desa">
+  <Breadcrumb items={[{ label: 'Profil Desa' }]} />
+  <section class="wrap page-head">
+    <p class="eyebrow">Mengenal Colomadu</p>
+    <div class="head-split">
+      <h1>Dua desa, satu ruang hidup.</h1>
+      <div>
+        <p class="standfirst">Memahami kehidupan, lingkungan, potensi, dan cerita masyarakat Desa Ngasem dan Desa Bolon.</p>
+        <div class="cta-row">
+          <a class="cta" href="#ngasem">Desa Ngasem</a>
+          <a class="cta" href="#bolon">Desa Bolon</a>
+        </div>
+      </div>
     </div>
-    <div class="village-detail-list">
-      {desa.map((item, i) => (
-        <section class={`village-detail ${i % 2 ? 'village-detail-reverse' : ''}`} id={item.id}>
-          <div class="village-detail-image">
-            <Photo src={item.data.fotoSampul} label={`Foto dokumentasi ${item.data.nama}`} aspect="wide" alt={item.data.nama} caption={item.data.keteranganFoto || `Dokumentasi ${item.data.nama} — [Keterangan dan tanggal].`} credit={item.data.kreditFoto} />
-          </div>
-          <div class="village-detail-copy">
-            <p class="eyebrow">DESA {String(i + 1).padStart(2, '0')}</p>
-            <h2>{item.data.nama.replace('Desa ', '')}</h2>
-            <p>{item.data.ringkasan}</p>
-            <h3>Yang ingin kami kenali</h3>
-            <ul class="editorial-bullets">{(notes[item.id] ?? []).map((n) => <li>{n}</li>)}</ul>
-            <p class="placeholder-note">[Informasi profil desa menunggu konfirmasi dan dokumentasi.]</p>
-            <a class="text-link" href={`/kenali-desa/${item.id}/`}>Baca profil lengkap <span>↗</span></a>
-          </div>
-        </section>
+  </section>
+  <div class="wrap">
+    <Photo src="/images/editorial/jalan-kampung.jpg" alt="Jalan kampung membelah kawasan persawahan" caption="Foto ilustrasi: jalan penghubung antar-permukiman di kawasan persawahan dataran rendah." credit="Yusron El Jihan / Pexels" ratio="ratio-wide" />
+  </div>
+
+  {rendered.map(({ d, Content }, i) => (
+    <section class="wrap section" id={d.id}>
+      <p class="eyebrow">{String(i+1).padStart(2,'0')} — {d.data.nama}</p>
+      <div class="head-split" style="margin:14px 0 36px">
+        <h2 style="font-size:44px">{d.data.nama}</h2>
+        <p class="standfirst">{d.data.ringkasan}</p>
+      </div>
+      <div class="grid-73">
+        <div class="reading"><Content /></div>
+        <Photo src={fotoDesa[d.id]?.src ?? d.data.fotoSampul ?? ''} alt="" caption={fotoDesa[d.id]?.caption ?? d.data.keteranganFoto} credit={fotoDesa[d.id]?.credit ?? d.data.kreditFoto} ratio="ratio-43" />
+      </div>
+      <div class="grid-2" style="margin-top:48px">
+        <div>
+          <h3>Ringkasan Data Terverifikasi — {d.data.nama.replace('Desa ','')}</h3>
+          <dl style="margin:20px 0 0">
+            {d.data.fakta.map(f => (
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:12px 0;border-top:1px solid var(--line)">
+                <dt class="meta" style="text-transform:uppercase;letter-spacing:.8px;font-weight:600">{f.label}</dt><dd style="margin:0">{f.nilai}</dd>
+              </div>
+            ))}
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:12px 0;border-top:1px solid var(--line)">
+              <dt class="meta" style="text-transform:uppercase;letter-spacing:.8px;font-weight:600">Data Kependudukan &amp; Luas</dt>
+              <dd style="margin:0">Data sedang dilengkapi bersama pemerintah desa</dd>
+            </div>
+          </dl>
+          <a class="cta" href="#potensi">Jelajahi potensi {d.data.nama.replace('Desa ','')} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="col-rule">
+          <h3>Potensi Utama {d.data.nama}</h3>
+          {(potensiDesa[d.id] ?? []).map(p => (
+            <div style="padding:18px 0;border-top:1px solid var(--line);margin-top:18px">
+              <h3 style="font-size:21px;margin-bottom:8px">{p.judul}</h3><p>{p.teks}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap section" id="potensi">
+    <p class="eyebrow">Potensi dan Karakter Wilayah</p>
+    <h2 style="margin:14px 0 48px;max-width:760px">Bentang alam, ekonomi warga, dan ingatan kawasan</h2>
+    <div class="split-rows">
+      <article class="split-row">
+        <div class="split-media">
+          <Photo src="/images/editorial/saluran-irigasi.jpg" alt="Saluran air di antara tanaman hijau" caption="Foto ilustrasi: perawatan saluran irigasi di Jawa Barat." credit="Tom Fisk / Pexels" ratio="ratio-32" />
+        </div>
+        <div class="split-text">
+          <p class="split-meta">A · Ngasem &amp; Bolon · Pertanian</p>
+          <h3>Sawah &amp; Air</h3>
+          <span class="split-rule" aria-hidden="true"></span>
+          <p>Hamparan sawah dataran rendah di Ngasem dan Bolon bergantung pada jaringan saluran irigasi yang terhubung ke petak-petak garapan. Air tidak hanya menjadi penopang musim tanam padi, tetapi juga ruang kerja bersama warga saat membersihkan saluran menjelang masa semai.</p>
+          <a class="cta" href="/arsip/">Lihat jejak kegiatan di sawah <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="split-row flip">
+        <div class="split-media">
+          <Photo src="/images/editorial/kandang-ayam.jpg" alt="Ayam petelur di kandang" caption="Foto ilustrasi: ayam petelur di kandang." credit="Will Kirk / Pexels" ratio="ratio-32" />
+        </div>
+        <div class="split-text">
+          <p class="split-meta">B · Ngasem · Ekonomi warga</p>
+          <h3>Pertanian &amp; UMKM</h3>
+          <span class="split-rule" aria-hidden="true"></span>
+          <p>Selain budidaya padi dan tanaman pangan, penggerak ekonomi lokal hadir melalui peternakan ayam petelur skala desa serta unit usaha mikro rumah tangga. Pengelolaan pakan, distribusi hasil panen, dan olahan pangan warga menjadi tulang punggung penghidupan sehari-hari.</p>
+          <a class="cta" href="/program-kerja/website-profil-bumdesa/">Lihat program profil BUMDesa <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="split-row">
+        <div class="split-media">
+          <Photo src="/images/desa/de-tjolomadoe.jpg" alt="Bangunan bersejarah De Tjolomadoe" caption="Arsitektur bata bersejarah De Tjolomadoe, penanda sejarah regional Kecamatan Colomadu." credit="Saverailfansindo / Wikimedia Commons (CC BY-SA 4.0)" ratio="ratio-32" />
+        </div>
+        <div class="split-text">
+          <p class="split-meta">C · Bolon &amp; kawasan Colomadu</p>
+          <h3>Warisan &amp; Budaya</h3>
+          <span class="split-rule" aria-hidden="true"></span>
+          <p>Tradisi Besik desa, penyusunan gunungan hasil bumi, dan pertemuan warga menjadi ruang menjaga ingatan bersama. Kehidupan masyarakat juga bersinggungan dengan sejarah regional di sekitar bekas pabrik gula De Tjolomadoe sebagai penanda cagar industri di Colomadu, bukan aset milik salah satu desa.</p>
+          <a class="cta" href="/program-kerja/desain-gunungan-besik-desa/">Lihat program gunungan Besik <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section-tight">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap">
+      <h2>Cerita dari desa</h2><a class="cta" href="/tulisan/">Lihat semua artikel <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="grid-3" style="margin-top:36px">
+      {artikel.slice(0,3).map(a => (
+        <article>
+          <p class="cat">{a.data.kategori}</p>
+          <h3 style="margin:10px 0"><a href={`/tulisan/${a.id}/`} style="color:inherit">{a.data.judul}</a></h3>
+          <p>{a.data.ringkasan}</p>
+          <p class="meta">{a.data.penulis} · {a.data.tanggal ? a.data.tanggal.toLocaleDateString('id-ID') : '[Tanggal publikasi]'}</p>
+        </article>
       ))}
     </div>
-    <section class="note-panel">
-      <p class="eyebrow">CATATAN EDITORIAL</p>
-      <p>Contoh kegiatan yang akan didokumentasikan mencakup BUMDesa peternakan ayam petelur, tradisi Besik desa dan gunungan, edukasi warga, serta pengelolaan sampah. Penempatan setiap cerita pada desa tertentu akan mengikuti data yang telah diverifikasi.</p>
-    </section>
-  </div>
+  </section>
+  <Explore links={[{label:'Artikel',href:'/tulisan/'},{label:'Kegiatan KKN',href:'/arsip/'},{label:'Program Kerja',href:'/program-kerja/'}]} />
 </BaseLayout>

@@ -1,0 +1,10 @@
+---
+interface Props { title?: string; links: { label: string; href: string }[]; }
+const { title = 'Jelajahi lebih jauh', links } = Astro.props;
+---
+<section class="explore wrap" aria-label={title}>
+  <h2>{title}</h2>
+  <div class="explore-links">
+    {links.map((l) => <a href={l.href}><span>{l.label}</span><span aria-hidden="true">→</span></a>)}
+  </div>
+</section>

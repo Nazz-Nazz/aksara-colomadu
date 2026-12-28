@@ -1,92 +1,125 @@
 ---
-import Photo from '../components/Photo.astro';
-import SectionHead from '../components/SectionHead.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Explore from '../components/Explore.astro';
 import { logoPhilosophy, site } from '../data/site';
-const symbolScenes = [
-  { photo: '/images/desa/de-tjolomadoe.jpg', tone: 'cerobong' },
-  { photo: '/images/desa/ngasem-sawah.jpg', tone: 'matahari' },
-  { photo: '/images/desa/bolon-sawah.jpg', tone: 'cakrawala' },
-  { photo: '/images/artikel/gunungan-grebeg.jpg', tone: 'kuncup' },
-  { photo: '/images/desa/ngasem-sawah.jpg', tone: 'kontur' },
-];
 ---
-<BaseLayout title="Tentang Aksara" description="Tentang tim KKN Aksara Colomadu, tema pengabdian, dan filosofi logonya.">
-  <div class="container page-shell about-shell">
-    <div class="page-intro">
-      <p class="eyebrow">TENTANG TIM</p>
-      <h1>Aksara Colomadu</h1>
-      <p class="page-intro-description">Sebuah ruang dokumentasi dan cerita dari perjalanan KKN-PPM UGM Periode IV di Desa Ngasem dan Desa Bolon.</p>
+<BaseLayout title="Tentang">
+  <Breadcrumb items={[{ label: 'Tentang' }]} />
+  <section class="wrap page-head">
+    <p class="eyebrow">Tentang Kami</p>
+    <div class="head-split">
+      <h1>Merawat Cerita, Mengenal Desa.</h1>
+      <div>
+        <p class="standfirst">Aksara Colomadu adalah ruang dokumentasi dan cerita yang merekam kehidupan, potensi, serta berbagai inisiatif masyarakat di Desa Ngasem dan Desa Bolon, Kecamatan Colomadu.</p>
+        <p>Melalui tulisan, fotografi, dan dokumentasi kegiatan, kami berupaya menghadirkan gambaran desa yang lebih dekat, utuh, dan mudah dikenal.</p>
+      </div>
     </div>
-    <section class="about-lead">
-      <div class="about-lead-mark">
-        <img class="about-logo" src="/images/logo/logo-aksara-border.png" alt="Logo resmi Aksara Colomadu" width="280" height="283" />
-        <p class="eyebrow">IDENTITAS AKSARA</p>
-      </div>
-      <div>
-        <h2>Berkarya Beraksara, Aksara Colomadu.</h2>
-        <p>Aksara Colomadu menjadi ruang untuk merekam proses belajar, mengenali potensi desa, dan berbagi cerita dari kegiatan bersama masyarakat. Website ini disusun sebagai arsip yang dapat terus dilengkapi setelah masa KKN berakhir.</p>
-        <p>Tema resmi kami adalah penggalian potensi desa, pengembangan BUMDesa, dan pengelolaan sampah Desa Ngasem dan sekitarnya, Kecamatan Colomadu, Kabupaten Karanganyar.</p>
-        <p class="placeholder-note">KKN-PPM UGM Periode IV · Desember 2026 – Februari 2027</p>
-      </div>
-    </section>
-    <section class="section-symbols">
-      <SectionHead eyebrow="MAKNA IDENTITAS" title="Lima elemen, satu cerita" />
-      <div class="symbol-strip">
-        {logoPhilosophy.map((item, i) => (
-          <article class={`symbol-cell tone-${symbolScenes[i].tone}`}>
-            <div class="symbol-scene">
-              <img class="symbol-photo" src={symbolScenes[i].photo} alt="" loading="lazy" />
-              <span class="symbol-number">{String(i + 1).padStart(2, '0')}</span>
-              <span class="symbol-badge"><img class="symbol-image" src={item.image} alt={`Elemen logo: ${item.name}`} loading="lazy" width="480" height="480" /></span>
-            </div>
-            <div class="symbol-body"><h3>{item.name}</h3><p>{item.meaning}</p></div>
-          </article>
-        ))}
-      </div>
-    </section>
-    <section class="team-section">
-      <SectionHead eyebrow="ORANG-ORANG DI BALIK AKSARA" title="Tim Aksara" />
-      <p class="section-description">Mahasiswa dari rumpun Saintek dan Soshum, didampingi dosen pembimbing lapangan, yang akan belajar dan berkarya bersama masyarakat Ngasem dan Bolon.</p>
-      <figure class="team-hero-photo">
-        <img src="/images/tim/foto-bersama.jpg" alt="Foto bersama tim KKN Aksara Colomadu di tangga Gedung Pusat UGM" loading="lazy" width="1600" height="1067" />
-        <figcaption><span>Foto bersama tim Aksara Colomadu.</span><span class="photo-credit">Dokumentasi Aksara Colomadu</span></figcaption>
-      </figure>
-      <div class="team-cards">
-        <article class="team-card tone-kuncup">
-          <div class="team-card-photo"><img src="/images/tim/dpl.jpg" alt="Dosen pembimbing lapangan Aksara Colomadu" loading="lazy" /></div>
-          <div class="team-card-body"><p class="eyebrow">DOSEN PEMBIMBING LAPANGAN</p><h3>Bu Budi Rodestawati</h3><p>Pendamping dan pembimbing tim selama masa pengabdian di Colomadu.</p></div>
-        </article>
-        <article class="team-card tone-kontur">
-          <div class="team-card-photo team-carousel" data-carousel><img src="/images/tim/saintek.jpg" alt="Anggota tim rumpun Saintek Aksara Colomadu" loading="lazy" /><img src="/images/tim/saintek-2.jpg" alt="Anggota tim rumpun Saintek Aksara Colomadu" loading="lazy" /><img src="/images/tim/saintek-3.jpg" alt="Anggota tim rumpun Saintek Aksara Colomadu" loading="lazy" /></div>
-          <div class="team-card-body"><p class="eyebrow">RUMPUN SAINTEK</p><h3>Sains &amp; Teknologi</h3><p>Teknologi tepat guna, digitalisasi BUMDesa, dan pengelolaan sampah.</p></div>
-        </article>
-        <article class="team-card tone-cakrawala">
-          <div class="team-card-photo team-carousel" data-carousel><img src="/images/tim/soshum.jpg" alt="Anggota tim rumpun Soshum Aksara Colomadu" loading="lazy" /><img src="/images/tim/soshum-2.jpg" alt="Anggota tim rumpun Soshum Aksara Colomadu" loading="lazy" /><img src="/images/tim/soshum-3.jpg" alt="Anggota tim rumpun Soshum Aksara Colomadu" loading="lazy" /></div>
-          <div class="team-card-body"><p class="eyebrow">RUMPUN SOSHUM</p><h3>Sosial &amp; Humaniora</h3><p>Pendidikan, budaya, dan pemberdayaan masyarakat desa.</p></div>
-        </article>
-      </div>
-      <p class="placeholder-note">Daftar nama anggota per sub unit akan ditambahkan setelah datanya terkonfirmasi.</p>
-    </section>
-    <section class="about-contact">
-      <div>
-        <p class="eyebrow">SAPA AKSARA</p>
-        <h2>Punya cerita untuk dibagikan?</h2>
-        <p>Hubungi tim Aksara Colomadu melalui kanal berikut.</p>
-      </div>
-      <div class="contact-links">
-        <a href={`mailto:${site.email}`}>{site.email} ↗</a>
-        <a href={site.instagram} target="_blank" rel="noreferrer">Instagram {site.instagramHandle} ↗</a>
-        <a href="https://www.tiktok.com/@aksara.colomadu" target="_blank" rel="noreferrer">TikTok @aksara.colomadu ↗</a>
-      </div>
-    </section>
+  </section>
+  <div class="wrap">
+    <Photo src="/images/editorial/saluran-irigasi.jpg" alt="Saluran air di antara tanaman hijau" caption="Foto ilustrasi: lanskap dataran rendah dan kehidupan sehari-hari di kawasan Colomadu." credit="Tom Fisk / Pexels" ratio="ratio-wide" />
   </div>
-<script>
-document.querySelectorAll('[data-carousel]').forEach((box, offset) => {
-  const imgs = [...box.querySelectorAll('img')];
-  let i = 0;
-  imgs.forEach((im, j) => im.classList.toggle('active', j === 0));
-  setInterval(() => { imgs[i].classList.remove('active'); i = (i + 1) % imgs.length; imgs[i].classList.add('active'); }, 3500 + offset * 700);
-});
-</script>
+
+  <section class="wrap section grid-73">
+    <div>
+      <p class="eyebrow">Cerita di Balik Aksara</p>
+      <h2 style="margin:14px 0 20px">Setiap Desa Punya Cerita. Tidak Semuanya Tercatat.</h2>
+      <div class="reading" style="font-size:17px">
+        <p>Desa bukan hanya tentang wilayah dan batas administratif. Di dalamnya terdapat manusia, pengetahuan, tradisi, usaha, gagasan, dan berbagai pengalaman yang membentuk kehidupan sehari-hari.</p>
+        <p>Namun, banyak cerita dan potensi lokal yang belum terdokumentasikan dengan baik atau belum mudah diakses oleh masyarakat luas.</p>
+        <p>Aksara Colomadu hadir sebagai upaya sederhana untuk merekam sebagian dari cerita tersebut. Kami percaya bahwa dokumentasi bukan sekadar menyimpan informasi, tetapi juga menjadi cara untuk mengenali, memahami, dan menghargai kehidupan masyarakat.</p>
+      </div>
+    </div>
+    <blockquote style="font-family:var(--serif);font-size:27px;line-height:1.4;margin:0;padding-left:24px;border-left:2px solid var(--clay);align-self:center">
+      “Sebuah desa layak dikenal bukan hanya karena tempatnya, tetapi juga karena cerita orang-orang di dalamnya.”
+    </blockquote>
+  </section>
+
+  <section class="wrap section-tight">
+    <h2 style="margin-bottom:40px">Bagaimana Kami Mendokumentasikan Desa?</h2>
+    <div class="steps">
+      <article><p class="num">01</p><h3 style="margin:14px 0 10px">Mengamati</h3><p>Berangkat dari pengamatan terhadap kehidupan sehari-hari, potensi, aktivitas, dan dinamika masyarakat.</p></article>
+      <article class="col-rule"><p class="num">02</p><h3 style="margin:14px 0 10px">Mendokumentasikan</h3><p>Merekam cerita melalui tulisan, fotografi, wawancara, serta dokumentasi berbagai kegiatan.</p></article>
+      <article class="col-rule"><p class="num">03</p><h3 style="margin:14px 0 10px">Menghubungkan</h3><p>Menghadirkan informasi agar potensi, pengetahuan, dan cerita lokal dapat dikenal oleh lebih banyak orang.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2 style="margin-bottom:40px">Apa yang Kami Rekam?</h2>
+    <div class="grid-2">
+      <article>
+        <Photo src="/images/editorial/jalan-kampung.jpg" alt="Jalan kampung" caption="Foto ilustrasi: lingkungan kehidupan warga." credit="Yusron El Jihan / Pexels" ratio="ratio-43" />
+        <h3 style="margin:18px 0 8px">Kehidupan Desa</h3><p>Potret aktivitas, lingkungan, dan keseharian masyarakat.</p>
+      </article>
+      <article>
+        <Photo src="/images/editorial/telur-keranjang.jpg" alt="Telur dalam keranjang" caption="Foto ilustrasi: hasil usaha peternakan ayam petelur." credit="Karolina Grabowska / Pexels" ratio="ratio-43" />
+        <h3 style="margin:18px 0 8px">Potensi Lokal</h3><p>Berbagai sumber daya, usaha, dan peluang pengembangan desa.</p>
+      </article>
+      <article>
+        <Photo src="/images/editorial/gunungan-surakarta.jpg" alt="Gunungan Kraton Kasunanan Surakarta" caption="Gunungan Kraton Kasunanan Surakarta — foto tradisi asli, bukan dokumentasi Besik desa." credit="Beny AS / Wikimedia Commons (CC BY-SA)" ratio="ratio-43" />
+        <h3 style="margin:18px 0 8px">Tradisi dan Budaya</h3><p>Nilai, kebiasaan, serta tradisi yang tumbuh di tengah masyarakat.</p>
+      </article>
+      <article>
+        <Photo src="/images/editorial/mengaji-masjid.jpg" alt="Orang dewasa membaca Al-Qur'an di masjid" caption="Foto ilustrasi: membaca Al-Qur'an di masjid di Jawa Tengah." credit="Naufal Fawwaz Assalam / Pexels" ratio="ratio-43" />
+        <h3 style="margin:18px 0 8px">Inisiatif dan Kegiatan</h3><p>Program kerja, kolaborasi, serta berbagai kegiatan yang melibatkan masyarakat.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section-tight">
+    <p class="eyebrow">Orang-Orang di Balik Cerita</p>
+    <h2 style="margin:14px 0 16px">Dibuat Bersama, untuk Mengenal Lebih Dekat.</h2>
+    <p style="max-width:760px">Di balik setiap cerita dan dokumentasi, terdapat orang-orang yang terlibat dalam proses pengamatan, penulisan, pengambilan gambar, dan pengembangan Aksara Colomadu. {site.period}.</p>
+    <div style="margin-top:36px">
+      <Photo src="/images/tim/foto-bersama.jpg" alt="Foto bersama tim KKN Aksara Colomadu" caption="Foto bersama tim KKN Aksara Colomadu." credit="Dokumentasi Aksara Colomadu" ratio="ratio-wide" />
+    </div>
+    <div class="grid-3" style="margin-top:40px">
+      <article><Photo src="/images/tim/dpl.jpg" alt="Dosen pembimbing lapangan" caption="Dosen pembimbing lapangan (DPL)." credit="Dokumentasi Aksara Colomadu" ratio="ratio-43" position="center 20%" /><h3 style="margin-top:16px;font-size:21px">Dosen Pembimbing Lapangan</h3><p class="meta">[Nama DPL]</p></article>
+      <article><Photo src="/images/tim/saintek.jpg" alt="Tim klaster Saintek" caption="Tim klaster Saintek." credit="Dokumentasi Aksara Colomadu" ratio="ratio-43" position="center 20%" /><h3 style="margin-top:16px;font-size:21px">Klaster Saintek</h3><p class="meta">Anggota tim [dilengkapi]</p></article>
+      <article><Photo src="/images/tim/soshum.jpg" alt="Tim klaster Soshum" caption="Tim klaster Soshum." credit="Dokumentasi Aksara Colomadu" ratio="ratio-43" position="center 20%" /><h3 style="margin-top:16px;font-size:21px">Klaster Soshum</h3><p class="meta">Anggota tim [dilengkapi]</p></article>
+    </div>
+  </section>
+
+  <section class="wrap section grid-73">
+    <div>
+      <h2>Cerita Ini Tidak Dibangun Sendiri.</h2>
+      <p style="margin-top:16px">Proses mengenal desa tidak dapat dilakukan hanya dari balik layar. Dibutuhkan percakapan, keterlibatan, dan kesempatan untuk belajar langsung dari masyarakat.</p>
+      <p>Karena itu, Aksara Colomadu memandang masyarakat bukan sekadar objek dokumentasi, melainkan bagian penting dari cerita yang sedang dibangun bersama.</p>
+    </div>
+    <Photo src="/images/editorial/bumdes-bersama.jpg" alt="Tim KKN bersama pengelola BUMDesa" caption="Interaksi dan kerja bersama masyarakat — pertemuan BUMDesa Ngasem, 27 Desember 2026." credit="Dokumentasi Aksara Colomadu" ratio="ratio-32" />
+  </section>
+
+  <section class="wrap section-tight">
+    <div class="grid-73">
+      <div>
+        <img src="/images/logo/logo-aksara-border.png" alt="Logo resmi Aksara Colomadu" width="220" height="220" style="object-fit:contain" />
+        <p class="meta" style="margin-top:12px">Logo resmi Aksara Colomadu</p>
+      </div>
+      <div>
+        <p class="eyebrow">Filosofi Logo</p>
+        <h2 style="margin:14px 0 16px">Lima elemen, satu ruang hidup</h2>
+        <p>Logo Aksara Colomadu merangkai cerobong asap De Tjolomadoe, pancaran matahari, cakrawala sirkular, kuncup bunga asam jawa, dan kontur hijau — sejarah, optimisme ekonomi, pengelolaan sampah berkelanjutan, potensi lokal, dan fondasi alam.</p>
+      </div>
+    </div>
+    <div class="logo-grid" style="margin-top:48px">
+      {logoPhilosophy.map(el => (
+        <article>
+          <img src={el.image} alt={`Elemen logo ${el.name}`} loading="lazy" />
+          <h3>{el.name}</h3>
+          <p>{el.meaning}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="quiet">
+    <div class="wrap section">
+      <h2>Sebuah Catatan Kecil</h2>
+      <p style="margin-top:16px;max-width:820px">Aksara Colomadu masih merupakan sebuah proses belajar. Tidak semua cerita dapat direkam, tidak semua potensi dapat dibahas, dan tidak semua informasi dapat dihadirkan dalam satu tempat.</p>
+      <p style="max-width:820px">Kami berharap ruang ini dapat menjadi awal untuk mengenal desa dengan lebih dekat, menemukan cerita yang mungkin selama ini terlewat, serta membuka kesempatan bagi lebih banyak orang untuk ikut mendokumentasikannya.</p>
+      <blockquote style="font-family:var(--serif);font-size:28px;line-height:1.4;margin:32px 0 0">“Karena cerita sebuah desa selalu lebih luas daripada yang mampu kami tuliskan.”</blockquote>
+    </div>
+  </section>
+  <Explore title="Jelajahi Aksara Colomadu" links={[{label:'Profil Desa',href:'/kenali-desa/'},{label:'Artikel',href:'/tulisan/'},{label:'Program Kerja',href:'/program-kerja/'},{label:'Kegiatan KKN',href:'/arsip/'}]} />
 </BaseLayout>

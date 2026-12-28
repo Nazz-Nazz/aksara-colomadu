@@ -1,17 +1,8 @@
 ---
-interface Props {
-  src?: string;
-  alt: string;
-  caption?: string;
-  credit?: string;
-  label?: string;
-  aspect?: 'landscape' | 'wide' | 'portrait';
-}
-const { src, alt, caption, credit, label = 'Dokumentasi foto menyusul', aspect = 'landscape' } = Astro.props;
+interface Props { src: string; alt: string; caption?: string; credit?: string; ratio?: string; position?: string; }
+const { src, alt, caption, credit, ratio = 'ratio-32', position } = Astro.props;
 ---
-<figure class={`photo-placeholder photo-${aspect}`}>
-  <div class={`photo-placeholder-inner ${src ? 'is-image' : ''}`}>
-    {src ? <img class="photo-placeholder-image" src={src} alt={alt} loading="lazy" /> : <span class="photo-placeholder-label">{label}</span>}
-  </div>
-  {(caption || credit) && <figcaption>{caption || '[Keterangan foto]'}{credit && <span>Foto: {credit}</span>}</figcaption>}
+<figure class="photo">
+  <img class={ratio} src={src} alt={alt} loading="lazy" style={position ? `object-position:${position}` : undefined} />
+  {(caption || credit) && <figcaption><span>{caption}</span>{credit && <span class="credit">Foto: {credit}</span>}</figcaption>}
 </figure>

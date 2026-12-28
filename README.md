@@ -2,7 +2,9 @@
 
 Website KKN-PPM UGM Periode IV — Desa Ngasem dan Desa Bolon, Kecamatan Colomadu, Kabupaten Karanganyar. Desember 2026 – Februari 2027.
 
-Isi website: perkenalan desa, artikel karya mahasiswa KKN, katalog program kerja, dan arsip kegiatan. Arah desainnya clean editorial — jurnal lapangan yang tenang, bukan landing page startup.
+Isi website: perkenalan desa, artikel karya mahasiswa KKN, katalog program kerja, dan arsip kegiatan. Arah desainnya Editorial Journal — jurnal desa editorial yang tenang: headline serif di atas foto ber-caption, kertas hangat, hairline, metadata artikel, kegiatan bertanggal, katalog program bermetadata. Bukan landing page startup, bukan portal pemerintah.
+
+**28 Desember 2026:** desain diganti total mengikuti ekspor Stitch `stitch_aksara_colomadu_editorial_journal.zip` (16 layar desktop+mobile) atas pilihan pemilik project, setelah audit perbandingan (desain baru 9,0 vs desain sebelumnya 8,9). Logo resmi, filosofi logo, foto tim asli, konten Markdown, dan foto berlisensi dipertahankan; foto AI ekspor tidak dipakai. Desain sebelumnya dibackup di `_backup-sebelum-editorial-2026-12-28/` (tidak ikut git). Perubahan ini belum di-commit/push/deploy sampai pemilik project memerintahkan.
 
 ## Menjalankan di laptop
 
@@ -78,3 +80,9 @@ Setelah repo GitHub disambungkan, setiap push ke branch utama akan otomatis dite
 
 - Email: KKNAksaraColomadu@gmail.com
 - Instagram/TikTok: @aksara.colomadu
+
+## Paket adaptasi desain (28 Desember 2026)
+Beranda memakai tab Potensi 4 kategori yang aksesibel (klik + tombol panah
+keyboard; tanpa JavaScript semua panel tampil). Profil Desa memakai baris
+belah foto-teks untuk Potensi A/B/C. Seluruh situs memakai animasi masuk
+halus sekali jalan yang mati otomatis pada `prefers-reduced-motion`.

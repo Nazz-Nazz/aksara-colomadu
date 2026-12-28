@@ -1,100 +1,196 @@
 ---
-import { getCollection } from 'astro:content';
-import ArticleRow from '../components/ArticleRow.astro';
-import Photo from '../components/Photo.astro';
-import ProgramRow from '../components/ProgramRow.astro';
-import SectionHead from '../components/SectionHead.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const artikel = (await getCollection('artikel', ({ data }) => data.status === 'siap-terbit'))
-  .sort((a, b) => (b.data.tanggal?.valueOf() ?? 0) - (a.data.tanggal?.valueOf() ?? 0));
-const featured = artikel[0];
-const proker = (await getCollection('proker')).sort((a, b) => a.data.judul.localeCompare(b.data.judul));
-const themes = [
-  ['01', 'Penggalian Potensi Desa', 'Mengenali apa yang telah tumbuh di desa.'],
-  ['02', 'Pengembangan BUMDesa', 'Belajar bersama tentang usaha dan tata kelola.'],
-  ['03', 'Pengelolaan Sampah', 'Mencari langkah yang berkelanjutan bersama warga.'],
+import Photo from '../components/Photo.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../data/site';
+const potensiTab = [
+  { id: 'sawah-air', label: 'Sawah & Air', judul: 'Sawah & Air', meta: 'Ngasem & Bolon · Pertanian', teks: 'Bentang dataran rendah Colomadu bertumpu pada hamparan sawah produktif dan tata kelola saluran irigasi yang menjaga siklus tanam warga sepanjang tahun. Air menjadi ruang kerja bersama: saluran dibersihkan menjelang masa semai agar aliran ke petak-petak garapan tetap lancar.', foto: '/images/editorial/saluran-irigasi.jpg', alt: 'Saluran air di antara tanaman hijau', caption: 'Foto ilustrasi: perawatan saluran irigasi di Jawa Barat.', credit: 'Tom Fisk / Pexels', tautan: 'Telusuri ruang agraris', href: '/kenali-desa/#potensi' },
+  { id: 'pertanian-umkm', label: 'Pertanian & UMKM', judul: 'Pertanian & UMKM', meta: 'Ngasem · Ekonomi warga', teks: 'Selain pangan pokok, ekonomi warga digerakkan oleh peternakan ayam petelur skala desa yang dikelola melalui BUMDesa, serta usaha pengolahan pangan dan kerajinan rumah tangga. Pengelolaan pakan, distribusi telur harian, dan olahan warga menjadi tulang punggung penghidupan sehari-hari.', foto: '/images/editorial/kandang-ayam.jpg', alt: 'Ayam petelur di kandang', caption: 'Foto ilustrasi: ayam petelur di kandang.', credit: 'Will Kirk / Pexels', tautan: 'Lihat aktivitas ekonomi', href: '/kenali-desa/#potensi' },
+  { id: 'warisan-budaya', label: 'Warisan & Budaya', judul: 'Warisan & Budaya', meta: 'Bolon & kawasan Colomadu', teks: 'Tradisi selamatan dan Besik desa terus dirawat bersama warga, beriringan dengan konteks sejarah kawasan di sekitar bekas pabrik gula De Tjolomadoe. Ingatan bersama itu dijaga lewat gunungan hasil bumi, pertemuan lintas generasi, dan cerita yang diturunkan di lingkungan permukiman.', foto: '/images/desa/de-tjolomadoe.jpg', alt: 'Bangunan bersejarah De Tjolomadoe', caption: 'Arsitektur bata bersejarah De Tjolomadoe, penanda sejarah regional Kecamatan Colomadu.', credit: 'Saverailfansindo / Wikimedia Commons (CC BY-SA 4.0)', tautan: 'Pelajari jejak budaya', href: '/kenali-desa/#potensi' },
+  { id: 'lingkungan', label: 'Lingkungan', judul: 'Lingkungan & Pengelolaan Sampah', meta: 'Ngasem & Bolon · Lingkungan', teks: 'Cakrawala sirkular pada logo Aksara Colomadu merangkum tekad pengelolaan sampah berkelanjutan: memilah dari rumah, memanfaatkan kembali yang masih bernilai, dan menjaga ruang hidup tetap bersih. Pilar pengelolaan sampah menjadi salah satu fokus program kerja bersama warga kedua desa.', foto: '/images/proker/pilah-sampah.jpg', alt: 'Warga memilah sampah untuk didaur ulang', caption: 'Foto ilustrasi: pemilahan sampah untuk pemanfaatan kembali.', credit: 'cottonbro studio / Pexels', tautan: 'Lihat program pengelolaan sampah', href: '/program-kerja/pengelolaan-sampah-berbasis-warga/' },
 ];
+const artikel = (await getCollection('artikel')).filter(a => a.data.status === 'siap-terbit');
+const proker = await getCollection('proker');
+const arsip = (await getCollection('arsip')).sort((a,b) => a.data.tanggal.valueOf() - b.data.tanggal.valueOf());
+const lead = artikel[0];
 ---
 <BaseLayout>
-  <section class="home-hero">
-    <img class="hero-bg" src="/images/desa/de-tjolomadoe.jpg" alt="Stasiun Gilingan di De Tjolomadoe, bekas Pabrik Gula Colomadu" />
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow hero-label">KKN-PPM UGM · PERIODE IV</p>
-        <h1>Sugeng Rawuh,<br /><span>Sobat Aksara!</span></h1>
-        <p class="hero-description">Mencatat cerita, mengenali potensi, dan berkarya bersama masyarakat Desa Ngasem dan Desa Bolon.</p>
-        <p class="hero-tagline">Berkarya Beraksara, Aksara Colomadu.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="/kenali-desa/">Kenali Desa <span>↗</span></a>
-          <a class="button button-text" href="/tulisan/">Jelajahi Tulisan <span>→</span></a>
-        </div>
-        <div class="hero-location"><span class="location-dot"></span> Colomadu, Karanganyar · Jawa Tengah</div>
-      </div>
-    </div>
-    <p class="hero-credit">Stasiun Gilingan di De Tjolomadoe, bekas Pabrik Gula Colomadu. Foto: Saverailfansindo / Wikimedia Commons (CC BY-SA 4.0)</p>
-  </section>
-
-  <section class="intro-band">
-    <div class="container intro-band-inner">
-      <p class="eyebrow">SEBUAH CATATAN LAPANGAN</p>
-      <p class="intro-statement">Setiap desa memiliki cerita. Kami hadir untuk <span>mendengar, belajar,</span> dan mencatat hal-hal yang tumbuh bersama masyarakat.</p>
-      <div class="intro-themes"><span>Penggalian potensi desa</span><span>Pengembangan BUMDesa</span><span>Pengelolaan sampah</span></div>
+  <section class="wrap page-head">
+    <p class="eyebrow">Aksara Colomadu — Ngasem &amp; Bolon, Colomadu</p>
+    <h1>Desa yang hidup, cerita yang dijaga.</h1>
+    <p class="standfirst">Ruang untuk mengenal desa, memahami potensi warganya, membaca cerita, dan menyimpan jejak kegiatan bersama.</p>
+    <div class="cta-row">
+      <a class="cta" href="/kenali-desa/">Kenali Desa <span aria-hidden="true">→</span></a>
+      <a class="cta" href="/tulisan/">Baca Artikel Terbaru <span aria-hidden="true">→</span></a>
     </div>
   </section>
+  <div class="wrap">
+    <Photo src="/images/editorial/de-tjolomadoe-cerobong.jpg" alt="Cerobong asap De Tjolomadoe menjulang di atas bangunan bekas Pabrik Gula Colomadu" caption="Cerobong asap De Tjolomadoe, bekas Pabrik Gula Colomadu — penanda sejarah yang menjadi bagian dari identitas Colomadu." credit="Pinerineks / Wikimedia Commons (CC BY-SA 4.0)" ratio="ratio-wide" position="62% center" />
+  </div>
 
-  <section class="section container village-section">
-    <SectionHead eyebrow="MENGENAL TEMPAT" title="Ruang hidup, potensi, dan cerita" href="/kenali-desa/" linkText="Kenali kedua desa" />
-    <div class="village-grid">
-      <article class="village-feature">
-        <a href="/kenali-desa/ngasem/" class="village-photo-link"><Photo src="/images/desa/ngasem-sawah.jpg" label="Sawah" aspect="wide" alt="Foto ilustrasi sawah berteras di Jawa" caption="Foto ilustrasi: sawah berteras di Jawa Barat." credit="nopayik / Pexels" /></a>
-        <div class="village-feature-copy"><span class="eyebrow">01 / DESA</span><h3><a href="/kenali-desa/ngasem/">Ngasem</a></h3><p>Catatan tentang kehidupan, potensi, dan inisiatif masyarakat Desa Ngasem.</p><a class="text-link" href="/kenali-desa/ngasem/">Jelajahi desa <span>↗</span></a></div>
+  <section class="wrap section">
+    <h2>Dua desa, satu ruang hidup</h2>
+    <p class="standfirst" style="margin:14px 0 40px">Ngasem dan Bolon memiliki lingkungan, aktivitas, dan cerita yang membentuk kehidupan masyarakat Colomadu.</p>
+    <div class="grid-2">
+      <article>
+        <Photo src="/images/editorial/jalan-kampung.jpg" alt="Jalan kampung di antara rumah warga" caption="Foto ilustrasi: jalan lingkungan permukiman warga." credit="Yusron El Jihan / Pexels" ratio="ratio-43" />
+        <h3 style="margin:20px 0 10px">Desa Ngasem</h3>
+        <p>Lingkungan permukiman yang berdampingan erat dengan aktivitas pertanian, peternakan warga, dan usaha kecil rumah tangga di koridor selatan Colomadu.</p>
+        <a class="cta" href="/kenali-desa/ngasem/">Jelajahi Desa Ngasem <span aria-hidden="true">→</span></a>
       </article>
-      <article class="village-feature village-feature-offset">
-        <a href="/kenali-desa/bolon/" class="village-photo-link"><Photo src="/images/desa/bolon-sawah.jpg" label="Sawah" aspect="wide" alt="Foto ilustrasi hamparan sawah dan permukiman" caption="Foto ilustrasi: hamparan sawah di Pelabuhan Ratu, Jawa Barat." credit="Tom Fisk / Pexels" /></a>
-        <div class="village-feature-copy"><span class="eyebrow">02 / DESA</span><h3><a href="/kenali-desa/bolon/">Bolon</a></h3><p>Mengenali cerita lokal, aktivitas warga, dan potensi yang terus berkembang.</p><a class="text-link" href="/kenali-desa/bolon/">Jelajahi desa <span>↗</span></a></div>
+      <article>
+        <Photo src="/images/editorial/saung-sawah.jpg" alt="Hamparan sawah hijau" caption="Foto ilustrasi: hamparan sawah hijau di Kuningan, Jawa Barat." credit="Ahmad Ropiq / Pexels" ratio="ratio-43" />
+        <h3 style="margin:20px 0 10px">Desa Bolon</h3>
+        <p>Desa dengan lanskap datar yang terbuka, jaringan irigasi yang masih aktif, serta kehidupan sosial warga yang tumbuh melalui kerja sama antar-RT.</p>
+        <a class="cta" href="/kenali-desa/bolon/">Jelajahi Desa Bolon <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </section>
 
-  {featured && (
-    <section class="section section-soft">
-      <div class="container">
-        <SectionHead eyebrow="TULISAN PILIHAN" title="Catatan dari lapangan" href="/tulisan/" linkText="Baca semua tulisan" />
-        <div class="featured-articles">
-          <ArticleRow artikel={featured} featured />
-          <div class="featured-side">{artikel.slice(1, 4).map((item) => <ArticleRow artikel={item} compact />)}</div>
+  <section class="quiet">
+    <div class="wrap section grid-73">
+      <Photo src="/images/editorial/tanam-padi.jpg" alt="Petani menanam bibit padi di sawah" caption="Foto ilustrasi: petani menanam bibit padi di lahan sawah." credit="Diana Indriany / Pexels" ratio="ratio-32" />
+      <div>
+        <p class="eyebrow">Musim ini di desa</p>
+        <p class="meta" style="margin:12px 0">[Contoh] Catatan musim — tanggal dan kegiatan diganti catatan lapangan sebenarnya</p>
+        <h2>[Contoh] Kerja Bakti Saluran Irigasi Menjelang Masa Tanam</h2>
+        <p style="margin-top:16px">Warga bersama tim KKN membersihkan endapan lumpur dan rumput liar di sepanjang saluran air sawah. Aliran air yang lancar menjadi penentu utama kesiapan lahan sebelum benih mulai disemai.</p>
+        <a class="cta" href="/arsip/">Lihat arsip kegiatan <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="potensi-beranda">
+    <div class="potensi-head">
+      <span class="split-rule" aria-hidden="true"></span>
+      <h2 style="font-size:44px">Potensi desa</h2>
+    </div>
+    <div class="potensi-tabs" role="tablist" aria-label="Kategori potensi desa">
+      {potensiTab.map((p, i) => (
+        <button type="button" class="potensi-tab" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.label}</button>
+      ))}
+    </div>
+    {potensiTab.map((p) => (
+      <div class="potensi-panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} tabindex="0">
+        <Photo src={p.foto} alt={p.alt} caption={p.caption} credit={p.credit} ratio="ratio-32" />
+        <div>
+          <p class="split-meta">{p.meta}</p>
+          <h3>{p.judul}</h3>
+          <p>{p.teks}</p>
+          <a class="cta" href={p.href}>{p.tautan} <span aria-hidden="true">→</span></a>
         </div>
       </div>
-    </section>
-  )}
-
-  <section class="section container themes-section">
-    <SectionHead eyebrow="ARAH KERJA" title="Tiga tema, satu ruang belajar" href="/program-kerja/" linkText="Lihat program kerja" />
-    <div class="themes-list">
-      {themes.map(([num, title, note]) => (
-        <a href="/program-kerja/" class="theme-item"><span class="theme-number">{num}</span><span class="theme-title">{title}</span><span class="theme-note">{note}</span><span class="theme-arrow">↗</span></a>
-      ))}
-    </div>
+    ))}
+    <script>
+      // Tab Potensi (adaptasi Alpbachtal): tanpa JS semua panel tampil bertumpuk.
+      const daftarTab = [...document.querySelectorAll('.potensi-tab')];
+      const panelTab = daftarTab.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+      let timerMasuk;
+      function aktifkanTab(indeks, fokus = false, animasi = true) {
+        daftarTab.forEach((t, i) => {
+          const aktif = i === indeks;
+          t.setAttribute('aria-selected', String(aktif));
+          t.tabIndex = aktif ? 0 : -1;
+          if (panelTab[i]) {
+            panelTab[i].hidden = !aktif;
+            panelTab[i].classList.remove('panel-masuk');
+          }
+        });
+        // Restart animasi masuk panel aktif; klik cepat berurutan selalu
+        // mulai dari keadaan bersih dan berakhir opacity penuh.
+        clearTimeout(timerMasuk);
+        if (animasi && panelTab[indeks]) {
+          void panelTab[indeks].offsetWidth;
+          panelTab[indeks].classList.add('panel-masuk');
+          // Lepas kelas setelah transisi selesai agar keadaan akhir
+          // tidak bergantung pada animation-fill-mode.
+          timerMasuk = setTimeout(() => panelTab[indeks].classList.remove('panel-masuk'), 950);
+        }
+        if (fokus) daftarTab[indeks].focus();
+      }
+      daftarTab.forEach((t, i) => {
+        t.addEventListener('click', () => aktifkanTab(i));
+        t.addEventListener('keydown', (e) => {
+          const n = daftarTab.length;
+          if (e.key === 'ArrowRight') { e.preventDefault(); aktifkanTab((i + 1) % n, true); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); aktifkanTab((i - 1 + n) % n, true); }
+          else if (e.key === 'Home') { e.preventDefault(); aktifkanTab(0, true); }
+          else if (e.key === 'End') { e.preventDefault(); aktifkanTab(n - 1, true); }
+        });
+      });
+      if (daftarTab.length) aktifkanTab(0, false, false);
+    </script>
   </section>
 
-  <section class="section section-dark">
-    <div class="container">
-      <SectionHead eyebrow="DARI GAGASAN MENJADI PROSES" title="Program kerja" href="/program-kerja/" linkText="Lihat katalog proker" />
-      <div class="home-program-list">{proker.slice(0, 3).map((item) => <ProgramRow program={item} />)}</div>
+  <section class="wrap section-tight">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap">
+      <h2>Artikel terbaru</h2><a class="cta" href="/tulisan/">Semua artikel <span aria-hidden="true">→</span></a>
     </div>
+    {lead && (
+      <article class="lead-article">
+        <Photo src={lead.data.fotoSampul ?? '/images/editorial/saluran-irigasi.jpg'} alt="" caption={lead.data.keteranganFoto} credit={lead.data.kreditFoto} ratio="ratio-32" />
+        <div>
+          <p class="cat">{lead.data.kategori}</p>
+          <h2><a href={`/tulisan/${lead.id}/`} style="color:inherit">{lead.data.judul}</a></h2>
+          <p>{lead.data.ringkasan}</p>
+          <p class="meta">{lead.data.penulis}{lead.data.tanggal ? ` · ${formatDate(lead.data.tanggal)}` : ' · [Tanggal publikasi]'}</p>
+          <a class="cta" href={`/tulisan/${lead.id}/`}>Baca selengkapnya <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    )}
+    {artikel.slice(1,4).map(a => (
+      <article style="padding:24px 0;border-top:1px solid var(--line)">
+        <p class="cat">{a.data.kategori}</p>
+        <h3 style="margin:8px 0"><a href={`/tulisan/${a.id}/`} style="color:inherit">{a.data.judul}</a></h3>
+        <p>{a.data.ringkasan}</p>
+        <p class="meta">{a.data.penulis} · {a.data.tanggal ? formatDate(a.data.tanggal) : '[Tanggal publikasi]'}</p>
+      </article>
+    ))}
   </section>
 
-  <section class="section container archive-preview">
-    <div class="archive-preview-header">
-      <div><p class="eyebrow">ARSIP LAPANGAN</p><h2>Jejak kegiatan</h2><p class="section-description">Tujuh minggu proses, pertemuan, dan pembelajaran yang dicatat dari lapangan.</p></div>
-      <a class="text-link" href="/arsip/">Jelajahi arsip <span>↗</span></a>
+  <section class="wrap section">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:16px">
+      <h2>Jejak kegiatan KKN</h2><a class="cta" href="/arsip/">Lihat arsip lengkap <span aria-hidden="true">→</span></a>
     </div>
-    <div class="week-preview">
-      {[1,2,3,4,5,6,7].map((week) => (
-        <a class="week-preview-item" href="/arsip/"><span class="week-number">{String(week).padStart(2, '0')}</span><span>Minggu {week}</span><span class="week-arrow">↗</span></a>
-      ))}
+    {arsip.map(e => (
+      <article class="entry no-photo">
+        <div><p class="eyebrow">Minggu {String(e.data.mingguKe).padStart(2,'0')}</p><p class="meta">{formatDate(e.data.tanggal)}</p></div>
+        <div>
+          <h3><a href="/arsip/" style="color:inherit">{e.data.judul}</a></h3>
+          <p class="meta" style="margin:8px 0">Desa {e.data.desa} · {e.data.kategori}</p>
+        </div>
+      </article>
+    ))}
+    <article class="entry">
+      <div><p class="eyebrow">Dokumentasi</p><p class="meta">27 Desember 2026</p></div>
+      <div>
+        <h3>Pertemuan BUMDesa Ngasem</h3>
+        <p class="meta" style="margin:8px 0">Desa Ngasem · Dokumentasi Aksara Colomadu</p>
+        <p>Diskusi bersama pengelola BUMDesa mengenai profil dan kebutuhan digitalisasi unit usaha desa.</p>
+      </div>
+      <Photo src="/images/editorial/bumdes-pertemuan.jpg" alt="Pertemuan bersama pengelola BUMDesa Ngasem" caption="Pertemuan BUMDesa Ngasem, 27 Desember 2026." credit="Dokumentasi Aksara Colomadu" ratio="ratio-43" />
+    </article>
+  </section>
+
+  <section class="wrap section-tight">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:16px">
+      <h2>Program kerja</h2><a class="cta" href="/program-kerja/">Lihat seluruh program kerja <span aria-hidden="true">→</span></a>
+    </div>
+    {proker.slice(0,4).map(p => (
+      <article style="padding:24px 0;border-top:1px solid var(--line)">
+        <h3><a href={`/program-kerja/${p.id}/`} style="color:inherit">{p.data.judul}</a></h3>
+        <p class="meta" style="margin-top:8px">Desa {p.data.desa} · {p.data.pilar !== '-' ? p.data.pilar : p.data.jenis} · {p.data.jenis} · <span class="status">{p.data.status}</span></p>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap section grid-73">
+    <Photo src="/images/editorial/bumdes-bersama.jpg" alt="Tim KKN bersama pengelola BUMDesa Ngasem" caption="Bersama pengelola BUMDesa Ngasem, 27 Desember 2026." credit="Dokumentasi Aksara Colomadu" ratio="ratio-32" />
+    <div>
+      <h2>Tentang Aksara Colomadu</h2>
+      <p style="margin-top:16px">Aksara Colomadu disusun oleh tim mahasiswa KKN bersama warga sebagai ruang dokumentasi digital untuk mencatat profil Desa Ngasem dan Desa Bolon, potensi warga, serta arsip kegiatan pengabdian secara kronologis.</p>
+      <p>Seluruh struktur situs dan arsip tulisan dirancang agar dapat dikelola secara berkelanjutan dan diserahterimakan kepada perwakilan pengelola desa setelah masa KKN berakhir.</p>
+      <a class="cta" href="/tentang/">Kenali tim dan pengelola <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

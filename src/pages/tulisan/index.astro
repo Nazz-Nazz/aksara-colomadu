@@ -1,51 +1,103 @@
 ---
-import { getCollection } from 'astro:content';
-import ArticleRow from '../../components/ArticleRow.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const artikel = (await getCollection('artikel', ({ data }) => data.status === 'siap-terbit'))
-  .sort((a, b) => (b.data.tanggal?.valueOf() ?? 0) - (a.data.tanggal?.valueOf() ?? 0));
-const kategori = [...new Set(artikel.map((i) => i.data.kategori))].sort();
-const desa = [...new Set(artikel.map((i) => i.data.desa))].sort();
+import Photo from '../../components/Photo.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Explore from '../../components/Explore.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../../data/site';
+const artikel = (await getCollection('artikel')).filter(a => a.data.status === 'siap-terbit');
+const kategori = ['Semua', ...new Set(artikel.map(a => a.data.kategori))];
+const lead = artikel[0];
+const sisanya = artikel.slice(1);
 ---
-<BaseLayout title="Tulisan" description="Cerita, gagasan, dan pembelajaran yang ditulis dari pengalaman di lapangan.">
-  <div class="container page-shell">
-    <div class="page-intro">
-      <p class="eyebrow">JURNAL LAPANGAN AKSARA</p>
-      <h1>Tulisan</h1>
-      <p class="page-intro-description">Cerita, gagasan, dan pembelajaran yang ditulis dari pengalaman di lapangan.</p>
+<BaseLayout title="Artikel">
+  <Breadcrumb items={[{ label: 'Artikel' }]} />
+  <section class="wrap page-head">
+    <p class="eyebrow">Catatan dan Cerita Colomadu</p>
+    <h1>Cerita dari Desa</h1>
+    <p class="standfirst">Setiap tempat menyimpan cerita. Tentang orang-orang yang bekerja, tradisi yang dirawat, dan kehidupan yang terus tumbuh.</p>
+    <div class="filters">
+      <div class="tabs" role="group" aria-label="Filter kategori artikel">
+        {kategori.map((k, i) => <button type="button" data-kategori={k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}
+      </div>
+      <input type="search" id="cari-artikel" placeholder="Cari cerita atau topik" aria-label="Cari cerita atau topik" />
     </div>
-    <form class="filters-bar article-filters" id="filter-artikel">
-      <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Cari cerita atau topik..." aria-label="Cari artikel" /></label>
-      <div class="filter-select-wrap"><label for="f-kategori">Kategori</label>
-        <select id="f-kategori" name="kategori"><option value="">Semua</option>{kategori.map((k) => <option value={k}>{k}</option>)}</select></div>
-      <div class="filter-select-wrap"><label for="f-desa">Desa</label>
-        <select id="f-desa" name="desa"><option value="">Semua Desa</option>{desa.map((d) => <option value={d}>{d}</option>)}</select></div>
-    </form>
-    <div class="results-line"><span id="jumlah-artikel">{artikel.length} tulisan</span><span>Urutan: terbaru</span></div>
-    <div class="article-list" id="daftar-artikel">{artikel.map((item) => <ArticleRow artikel={item} />)}</div>
-    <div class="empty-state" id="artikel-kosong" hidden>
-      <p class="eyebrow">TIDAK ADA HASIL</p><h2>Belum ada tulisan yang cocok</h2><p>Coba kata kunci atau kategori lain.</p>
-    </div>
+  </section>
+
+  <div class="wrap" id="daftar-artikel">
+    {lead && (
+      <article class="lead-article" data-artikel data-kategori={lead.data.kategori} data-teks={`${lead.data.judul} ${lead.data.ringkasan} ${lead.data.kategori}`.toLowerCase()}>
+        <Photo src={lead.data.fotoSampul ?? ''} alt="" caption={lead.data.keteranganFoto} credit={lead.data.kreditFoto} ratio="ratio-32" />
+        <div>
+          <p class="cat">{lead.data.kategori}</p>
+          <h2><a href={`/tulisan/${lead.id}/`} style="color:inherit">{lead.data.judul}</a></h2>
+          <p>{lead.data.ringkasan}</p>
+          <p class="meta">Penulis: {lead.data.penulis}<br />Tanggal: {lead.data.tanggal ? formatDate(lead.data.tanggal) : '[Tanggal publikasi]'}</p>
+          <a class="cta" href={`/tulisan/${lead.id}/`}>Baca selengkapnya <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    )}
+    <h2 style="margin:48px 0 8px">Catatan lainnya</h2>
+    <p class="meta" id="jumlah-artikel">Menampilkan {sisanya.length} catatan</p>
+    {sisanya.map(a => (
+      <article class="row-article" data-artikel data-kategori={a.data.kategori} data-teks={`${a.data.judul} ${a.data.ringkasan} ${a.data.kategori}`.toLowerCase()}>
+        <Photo src={a.data.fotoSampul ?? ''} alt="" caption={a.data.keteranganFoto} credit={a.data.kreditFoto} ratio="ratio-43" />
+        <div>
+          <p class="cat">{a.data.kategori}</p>
+          <h3><a href={`/tulisan/${a.id}/`} style="color:inherit">{a.data.judul}</a></h3>
+          <p>{a.data.ringkasan}</p>
+          <p class="meta">{a.data.penulis} · {a.data.tanggal ? formatDate(a.data.tanggal) : '[Tanggal publikasi]'}</p>
+          <a class="cta" href={`/tulisan/${a.id}/`}>Baca catatan <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    ))}
+    <p class="empty-note" id="artikel-kosong" hidden>Tidak ada catatan yang cocok dengan pencarian/filter ini.</p>
+    <nav class="pagination" id="paginasi-artikel" aria-label="Halaman artikel"></nav>
   </div>
+  <Explore links={[{label:'Profil Desa',href:'/kenali-desa/'},{label:'Kegiatan KKN',href:'/arsip/'},{label:'Program Kerja',href:'/program-kerja/'}]} />
   <script>
-    const form = document.querySelector('#filter-artikel');
-    const rows = [...document.querySelectorAll('[data-artikel]')];
-    const empty = document.querySelector('#artikel-kosong');
-    const count = document.querySelector('#jumlah-artikel');
-    form?.addEventListener('input', () => {
-      const data = new FormData(form);
-      const q = String(data.get('q') || '').toLowerCase();
-      const kategori = String(data.get('kategori') || '');
-      const desa = String(data.get('desa') || '');
-      let visible = 0;
-      for (const row of rows) {
-        const match = (!q || row.textContent.toLowerCase().includes(q)) && (!kategori || row.dataset.kategori === kategori) && (!desa || row.dataset.desa === desa);
-        row.hidden = !match;
-        if (match) visible += 1;
+    const items = [...document.querySelectorAll('[data-artikel]')];
+    const tabs = [...document.querySelectorAll('[data-kategori]')];
+    const search = document.getElementById('cari-artikel');
+    const kosong = document.getElementById('artikel-kosong');
+    const jumlah = document.getElementById('jumlah-artikel');
+    const paginasi = document.getElementById('paginasi-artikel');
+    const perHalaman = 4;
+    let kategoriAktif = 'Semua';
+    let halaman = 1;
+    function cocok(el) {
+      const q = (search?.value ?? '').trim().toLowerCase();
+      return (kategoriAktif === 'Semua' || el.dataset.kategori === kategoriAktif) && (!q || el.dataset.teks.includes(q));
+    }
+    function render() {
+      const terlihat = items.filter(cocok);
+      const totalHalaman = Math.max(1, Math.ceil(terlihat.length / perHalaman));
+      halaman = Math.min(halaman, totalHalaman);
+      items.forEach(el => { el.style.display = 'none'; });
+      terlihat.slice((halaman-1)*perHalaman, halaman*perHalaman).forEach(el => { el.style.display = ''; });
+      if (kosong) kosong.hidden = terlihat.length > 0;
+      if (jumlah) jumlah.textContent = `Menampilkan ${terlihat.length} catatan`;
+      if (paginasi) {
+        paginasi.innerHTML = '';
+        const buat = (label, tujuan, opts = {}) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.textContent = label;
+          if (opts.current) b.setAttribute('aria-current', 'page');
+          b.disabled = Boolean(opts.disabled);
+          b.addEventListener('click', () => { halaman = tujuan; render(); });
+          paginasi.appendChild(b);
+        };
+        buat('Sebelumnya', halaman - 1, { disabled: halaman <= 1 });
+        for (let i = 1; i <= totalHalaman; i++) buat(String(i), i, { current: i === halaman });
+        buat('Selanjutnya', halaman + 1, { disabled: halaman >= totalHalaman });
       }
-      empty.hidden = visible !== 0;
-      count.textContent = `${visible} tulisan`;
-    });
-    form?.addEventListener('submit', (e) => e.preventDefault());
+    }
+    tabs.forEach(t => t.addEventListener('click', () => {
+      kategoriAktif = t.dataset.kategori; halaman = 1;
+      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === t)));
+      render();
+    }));
+    search?.addEventListener('input', () => { halaman = 1; render(); });
+    render();
   </script>
 </BaseLayout>

@@ -13,11 +13,12 @@ export const site = {
 
 export const nav = [
   { label: 'Beranda', href: '/' },
-  { label: 'Kenali Desa', href: '/kenali-desa/' },
-  { label: 'Tulisan', href: '/tulisan/' },
+  { label: 'Profil Desa', href: '/kenali-desa/' },
+  { label: 'Potensi', href: '/kenali-desa/#potensi' },
+  { label: 'Artikel', href: '/tulisan/' },
+  { label: 'Kegiatan', href: '/arsip/' },
   { label: 'Program Kerja', href: '/program-kerja/' },
-  { label: 'Arsip Kegiatan', href: '/arsip/' },
-  { label: 'Tentang Aksara', href: '/tentang/' },
+  { label: 'Tentang', href: '/tentang/' },
 ];
 
 export const logoPhilosophy = [
@@ -62,3 +63,17 @@ export function formatDate(date: Date): string {
     timeZone: 'Asia/Jakarta',
   }).format(date);
 }
+
+export const potensi = [
+  { no: '01', label: 'Sawah & Air', judul: 'Sawah & Air', teks: 'Bentang dataran rendah Colomadu bertumpu pada hamparan sawah produktif dan tata kelola saluran irigasi yang menjaga siklus tanam warga sepanjang tahun.', tautan: 'Telusuri ruang agraris', href: '/kenali-desa/#potensi' },
+  { no: '02', label: 'Pertanian & UMKM', judul: 'Pertanian & UMKM', teks: 'Selain pangan pokok, ekonomi warga digerakkan oleh peternakan ayam petelur skala desa serta usaha pengolahan pangan dan kerajinan rumah tangga.', tautan: 'Lihat aktivitas ekonomi', href: '/kenali-desa/#potensi' },
+  { no: '03', label: 'Warisan & Budaya', judul: 'Warisan & Budaya', teks: 'Tradisi selamatan dan Besik desa terus dirawat bersama warga, beriringan dengan konteks sejarah kawasan di sekitar bekas pabrik gula De Tjolomadoe.', tautan: 'Pelajari jejak budaya', href: '/kenali-desa/#potensi' },
+];
+
+export const perjalananMinggu = [
+  { minggu: 1, judul: 'Adaptasi dan Pengenalan Lingkungan', teks: 'Tahap awal mengenal batas wilayah dusun, bertemu perangkat desa, dan memahami kebiasaan sehari-hari warga di Desa Ngasem dan Desa Bolon.' },
+  { minggu: 2, judul: 'Mengenal Masyarakat dan Potensi Desa', teks: 'Mendatangi pelaku usaha kecil, peternak, dan petani setempat untuk mencatat cerita kerja dan potensi ekonomi lokal.' },
+  { minggu: 3, judul: 'Memulai Program Kolaborasi', teks: 'Menjalankan kegiatan pendampingan belajar bersama anak-anak serta kerja lapangan di kawasan pertanian.' },
+  { minggu: 4, judul: 'Pelaksanaan Program Kerja', teks: 'Menyelenggarakan sesi edukasi dan penyusunan dokumentasi digital bersama perwakilan warga kedua desa.' },
+  { minggu: 5, judul: 'Evaluasi dan Keberlanjutan', teks: 'Meninjau kembali seluruh rangkaian catatan kegiatan serta menyerahkan pengelolaan arsip situs kepada pihak desa.' },
+];

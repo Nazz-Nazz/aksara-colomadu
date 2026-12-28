@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Explore from '../components/Explore.astro';
 ---
 <BaseLayout title="Halaman tidak ditemukan">
-  <div class="container page-shell not-found">
-    <p class="eyebrow">404 · HALAMAN TIDAK DITEMUKAN</p>
-    <h1>Cerita ini belum ada di sini.</h1>
-    <p>Periksa kembali tautan yang dibuka atau kembali ke beranda.</p>
-    <a class="button button-primary" href="/">Kembali ke Beranda ↗</a>
-  </div>
+  <section class="wrap page-head">
+    <p class="eyebrow">404</p>
+    <h1>Halaman ini belum tercatat.</h1>
+    <p class="standfirst">Cerita yang lo cari mungkin belum ditulis, atau alamatnya keliru. Kembali ke beranda untuk melanjutkan penjelajahan.</p>
+    <div class="cta-row"><a class="cta" href="/">Kembali ke Beranda <span aria-hidden="true">→</span></a></div>
+  </section>
+  <Explore links={[{label:'Profil Desa',href:'/kenali-desa/'},{label:'Artikel',href:'/tulisan/'},{label:'Program Kerja',href:'/program-kerja/'}]} />
 </BaseLayout>

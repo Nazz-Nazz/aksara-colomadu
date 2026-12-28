@@ -3,16 +3,16 @@ import { nav, site } from '../data/site';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; }
 const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Arsip Hidup`;
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Desa yang hidup, cerita yang dijaga`;
 const currentPath = Astro.url.pathname;
-const isActive = (href: string) => href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+const isActive = (href: string) => href.includes('#') ? false : href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 ---
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f7f6f1" />
+    <meta name="theme-color" content="#F7F5EE" />
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -22,59 +22,89 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
     <meta property="og:image" content="https://aksara-colomadu.pages.dev/images/logo/logo-aksara.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <title>{pageTitle}</title>
   </head>
   <body>
     <a class="skip-link" href="#isi">Lewati ke isi</a>
     <header class="site-header">
-      <div class="header-inner container">
+      <div class="header-inner wrap">
         <a href="/" class="brand" aria-label="Aksara Colomadu, beranda">
-          <img class="brand-logo" src="/images/logo/logo-aksara.png" alt="" width="44" height="44" />
-          <span class="brand-wordmark"><strong>Aksara</strong><small>Colomadu</small></span>
+          <img src="/images/logo/logo-aksara.png" alt="" width="38" height="38" />
+          <span>Aksara Colomadu</span>
         </a>
         <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navigasi-utama"><span></span><span></span></button>
         <nav class="main-nav" id="navigasi-utama" aria-label="Navigasi utama">
           {nav.map((item) => (
-            <a href={item.href} class={`nav-link ${isActive(item.href) ? 'active' : ''}`} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} class={isActive(item.href) ? 'active' : ''} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
           ))}
-          <a class="nav-contact" href={`mailto:${site.email}`}>Kontak <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
     <main id="isi"><slot /></main>
     <footer class="site-footer">
-      <div class="container footer-main">
-        <div class="footer-brand-block">
-          <a href="/" class="brand brand-footer">
-            <img class="brand-logo" src="/images/logo/logo-aksara.png" alt="" width="44" height="44" />
-            <span class="brand-wordmark"><strong>Aksara</strong><small>Colomadu</small></span>
-          </a>
-          <p>Berkarya Beraksara, Aksara Colomadu.</p>
-          <p class="footer-period">KKN-PPM UGM Periode IV · Desember 2026 – Februari 2027</p>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a href="/" class="brand"><img src="/images/logo/logo-aksara.png" alt="" width="38" height="38" /><span>Aksara Colomadu</span></a>
+            <p style="margin-top:16px">Jurnal dokumentasi warga dan arsip kegiatan KKN untuk Desa Ngasem dan Desa Bolon, Kecamatan Colomadu, Kabupaten Karanganyar, Jawa Tengah.</p>
+            <p class="meta">{site.period}<br />Instagram: <a href={site.instagram}>{site.instagramHandle}</a> · <a href={`mailto:${site.email}`}>{site.email}</a></p>
+          </div>
+          <div>
+            <h3>Halaman</h3>
+            {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+          </div>
+          <div>
+            <h3>Wilayah Dokumentasi</h3>
+            <a href="/kenali-desa/ngasem/">Desa Ngasem, Kec. Colomadu</a>
+            <a href="/kenali-desa/bolon/">Desa Bolon, Kec. Colomadu</a>
+            <p class="meta" style="margin-top:14px">Catatan kredit foto: foto dokumentasi dan foto ilustrasi berlisensi dicantumkan keterangannya pada masing-masing halaman.</p>
+          </div>
         </div>
-        <div class="footer-column">
-          <span class="eyebrow">Jelajahi</span>
-          {nav.slice(1).map((item) => <a href={item.href}>{item.label}</a>)}
-        </div>
-        <div class="footer-column footer-contact">
-          <span class="eyebrow">Hubungi kami</span>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.instagram} target="_blank" rel="noreferrer">Instagram ↗</a>
-          <a href="https://www.tiktok.com/@aksara.colomadu" target="_blank" rel="noreferrer">TikTok ↗</a>
-          <span class="footer-location">Ngasem &amp; Bolon, Colomadu, Karanganyar</span>
+        <div class="footer-bottom">
+          <span>© 2026 Aksara Colomadu. Desa yang hidup, cerita yang dijaga.</span>
+          <span>Karanganyar, Jawa Tengah</span>
         </div>
       </div>
-      <div class="container footer-bottom"><span>© 2026–2027 Aksara Colomadu</span><span>Catatan dari Colomadu, Jawa Tengah.</span></div>
     </footer>
     <script>
-      const toggle = document.querySelector('#menu-toggle');
-      const navEl = document.querySelector('#navigasi-utama');
+      const toggle = document.getElementById('menu-toggle');
+      const navEl = document.getElementById('navigasi-utama');
       toggle?.addEventListener('click', () => {
-        const open = navEl?.classList.toggle('is-open') ?? false;
-        toggle.setAttribute('aria-expanded', String(open));
+        const open = navEl?.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(Boolean(open)));
         toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
       });
+
+      // Gerak scroll halus (adaptasi Arrowtown): fade+rise sekali jalan.
+      // Tanpa JS / reduced-motion / tanpa IntersectionObserver: konten tampil apa adanya.
+      const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!kurangiGerak && 'IntersectionObserver' in window) {
+        const detailArtikel = /^\/tulisan\/[^/]+\/?$/.test(location.pathname);
+        const pemilih = detailArtikel
+          ? 'main figure.photo'
+          : 'main > section, main > div.wrap > figure.photo, .split-row, .entry, .program-row, .row-article, .week';
+        // Hanya sembunyikan yang masih di bawah lipatan; yang sudah terlihat
+        // (termasuk tujuan anchor) tidak pernah disembunyikan.
+        const target = [...document.querySelectorAll(pemilih)]
+          .filter((el) => el.getBoundingClientRect().top > window.innerHeight - 40);
+        if (target.length) {
+          document.documentElement.classList.add('js-reveal');
+          target.forEach((el, i) => {
+            el.setAttribute('data-reveal', '');
+            el.style.setProperty('--reveal-delay', `${(i % 3) * 70}ms`);
+          });
+          const pengamat = new IntersectionObserver((entri) => {
+            for (const e of entri) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                pengamat.unobserve(e.target);
+              }
+            }
+          }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
+          target.forEach((el) => pengamat.observe(el));
+        }
+      }
     </script>
   </body>
 </html>

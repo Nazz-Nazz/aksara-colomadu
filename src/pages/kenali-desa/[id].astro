@@ -1,45 +1,35 @@
 ---
-import { getCollection, render } from 'astro:content';
-import ArticleRow from '../../components/ArticleRow.astro';
-import Photo from '../../components/Photo.astro';
-import ProgramRow from '../../components/ProgramRow.astro';
-import SectionHead from '../../components/SectionHead.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Explore from '../../components/Explore.astro';
+import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const desa = await getCollection('desa');
-  return desa.map((item) => ({ params: { id: item.id }, props: { item } }));
+  return desa.map(d => ({ params: { id: d.id }, props: { d } }));
 }
-const { item } = Astro.props;
-const { Content } = await render(item);
-const namaDesa = item.data.nama.replace('Desa ', '');
-const artikel = (await getCollection('artikel', ({ data }) => data.status === 'siap-terbit' && data.desa === namaDesa));
-const proker = (await getCollection('proker', ({ data }) => data.desa === namaDesa));
+const { d } = Astro.props;
+const { Content } = await render(d);
 ---
-<BaseLayout title={item.data.nama} description={item.data.ringkasan}>
-  <div class="container page-shell">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><span><a href="/">Beranda</a></span><span><i>/</i><a href="/kenali-desa/">Kenali Desa</a></span><span><i>/</i><span aria-current="page">{item.data.nama}</span></span></nav>
-    <div class="page-intro">
-      <p class="eyebrow">KENALI DESA · COLOMADU</p>
-      <h1>{item.data.nama}</h1>
-      <p class="page-intro-description">{item.data.ringkasan}</p>
-    </div>
-    <Photo src={item.data.fotoSampul} label={`Foto dokumentasi ${item.data.nama}`} aspect="wide" alt={item.data.nama} caption={item.data.keteranganFoto} credit={item.data.kreditFoto} />
-    {item.data.fakta.length > 0 && (
-      <dl class="meta-list">{item.data.fakta.map((f) => <div><dt>{f.label}</dt><dd>{f.nilai}</dd></div>)}</dl>
-    )}
-    <div class="article-body" style="max-width:720px;margin-top:45px"><Content /></div>
-    {artikel.length > 0 && (
-      <section class="related-articles">
-        <SectionHead eyebrow="AKSARA" title={`Tulisan dari ${namaDesa}`} href="/tulisan/" />
-        <div class="article-list">{artikel.map((entry) => <ArticleRow artikel={entry} />)}</div>
-      </section>
-    )}
-    {proker.length > 0 && (
-      <section class="related-articles">
-        <SectionHead eyebrow="INDEKS" title={`Program kerja di ${namaDesa}`} href="/program-kerja/" />
-        <div class="program-list">{proker.map((entry) => <ProgramRow program={entry} />)}</div>
-      </section>
-    )}
-    <a class="back-link" href="/kenali-desa/">← Kembali ke Kenali Desa</a>
+<BaseLayout title={d.data.nama}>
+  <Breadcrumb items={[{ label: 'Profil Desa', href: '/kenali-desa/' }, { label: d.data.nama }]} />
+  <section class="wrap page-head">
+    <p class="eyebrow">Mengenal Colomadu</p>
+    <h1>{d.data.nama}</h1>
+    <p class="standfirst">{d.data.ringkasan}</p>
+  </section>
+  <div class="wrap">
+    <Photo src={d.data.fotoSampul ?? ''} alt="" caption={d.data.keteranganFoto} credit={d.data.kreditFoto} ratio="ratio-wide" />
   </div>
+  <section class="wrap section grid-73">
+    <div class="reading"><Content /></div>
+    <aside class="side-box" aria-label="Ringkasan data terverifikasi">
+      <h3 style="margin-bottom:12px">Ringkasan Data Terverifikasi</h3>
+      <dl>
+        {d.data.fakta.map(f => <div><dt>{f.label}</dt><dd>{f.nilai}</dd></div>)}
+        <div><dt>Data Kependudukan &amp; Luas</dt><dd>Data sedang dilengkapi bersama pemerintah desa</dd></div>
+      </dl>
+    </aside>
+  </section>
+  <Explore links={[{label:'Profil Desa',href:'/kenali-desa/'},{label:'Artikel',href:'/tulisan/'},{label:'Program Kerja',href:'/program-kerja/'}]} />
 </BaseLayout>

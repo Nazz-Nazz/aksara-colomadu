@@ -1,61 +1,109 @@
 ---
-import { getCollection } from 'astro:content';
-import ProgramRow from '../../components/ProgramRow.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-const proker = (await getCollection('proker')).sort((a, b) => a.data.judul.localeCompare(b.data.judul));
-const pilar = [...new Set(proker.map((i) => i.data.pilar).filter((p) => p !== '-'))].sort();
-const desa = [...new Set(proker.map((i) => i.data.desa))].sort();
-const status = [...new Set(proker.map((i) => i.data.status))].sort();
+import Photo from '../../components/Photo.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Explore from '../../components/Explore.astro';
+import { getCollection } from 'astro:content';
+const proker = await getCollection('proker');
+const unggulan = proker.find(p => p.id === 'website-profil-bumdesa') ?? proker[0];
+const kategori = ['Semua Kategori', ...new Set(proker.map(p => p.data.pilar !== '-' ? p.data.pilar : p.data.jenis))];
 ---
-<BaseLayout title="Program Kerja" description="Menelusuri gagasan dan proses kerja bersama masyarakat Desa Ngasem dan Desa Bolon.">
-  <div class="container page-shell">
-    <div class="page-intro">
-      <p class="eyebrow">DARI GAGASAN MENJADI PROSES</p>
-      <h1>Program kerja</h1>
-      <p class="page-intro-description">Menelusuri gagasan dan proses kerja bersama masyarakat Desa Ngasem dan Desa Bolon.</p>
+<BaseLayout title="Program Kerja">
+  <Breadcrumb items={[{ label: 'Program Kerja' }]} />
+  <section class="wrap page-head">
+    <p class="eyebrow">Inisiatif dan Kolaborasi</p>
+    <h1>Program Kerja</h1>
+    <p class="standfirst">Berbagai inisiatif yang dikembangkan bersama masyarakat Desa Ngasem dan Desa Bolon. Setiap program berangkat dari potensi, kebutuhan, dan peluang untuk menciptakan perubahan yang bermakna.</p>
+    <div class="filters">
+      <input type="search" id="cari-program" placeholder="Cari program kerja" aria-label="Cari program kerja" />
+      <label class="meta">Desa:
+        <select id="filter-desa" aria-label="Filter desa">
+          <option>Semua Desa</option><option>Ngasem</option><option>Bolon</option><option>Colomadu</option><option>Belum ditentukan</option>
+        </select>
+      </label>
+      <label class="meta">Status:
+        <select id="filter-status" aria-label="Filter status">
+          <option>Semua Status</option><option>Direncanakan</option><option>Berjalan</option><option>Selesai</option><option>Belum ditentukan</option>
+        </select>
+      </label>
     </div>
-    <form class="catalog-controls" id="filter-proker">
-      <label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" placeholder="Cari program kerja..." aria-label="Cari program kerja" /></label>
-      <div class="catalog-filter-grid">
-        <div class="filter-select-wrap"><label for="f-pilar">Pilar</label>
-          <select id="f-pilar" name="pilar"><option value="">Semua</option>{pilar.map((p) => <option value={p}>{p}</option>)}</select></div>
-        <div class="filter-select-wrap"><label for="f-desa">Desa</label>
-          <select id="f-desa" name="desa"><option value="">Semua Desa</option>{desa.map((d) => <option value={d}>{d}</option>)}</select></div>
-        <div class="filter-select-wrap"><label for="f-status">Status</label>
-          <select id="f-status" name="status"><option value="">Semua Status</option>{status.map((s) => <option value={s}>{s}</option>)}</select></div>
-        <button class="reset-button" type="button" id="reset-proker">Atur ulang</button>
+    <div class="tabs" role="group" aria-label="Filter kategori program">
+      {kategori.map((k, i) => <button type="button" data-kategori={k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}
+    </div>
+  </section>
+
+  <div class="wrap">
+    <article class="lead-article" data-program data-desa={unggulan.data.desa} data-status={unggulan.data.status} data-kategori={unggulan.data.pilar !== '-' ? unggulan.data.pilar : unggulan.data.jenis} data-teks={`${unggulan.data.judul} ${unggulan.data.ringkasan}`.toLowerCase()}>
+      <Photo src="/images/editorial/bumdes-diskusi.jpg" alt="Diskusi bersama pengelola BUMDesa Ngasem" caption="Diskusi bersama pengelola BUMDesa Ngasem, 27 Desember 2026." credit="Dokumentasi Aksara Colomadu" ratio="ratio-32" />
+      <div>
+        <p class="cat">{unggulan.data.pilar !== '-' ? unggulan.data.pilar : unggulan.data.jenis} · Program Unggulan</p>
+        <h2><a href={`/program-kerja/${unggulan.id}/`} style="color:inherit">{unggulan.data.judul}</a></h2>
+        <p>{unggulan.data.ringkasan}</p>
+        <dl class="program-meta" style="margin:20px 0">
+          <div><dt>Desa</dt><dd>{unggulan.data.desa}</dd></div>
+          <div><dt>Status</dt><dd class="status">{unggulan.data.status}</dd></div>
+          <div><dt>Periode</dt><dd>Periode IV 2026–2027</dd></div>
+          <div><dt>Jenis</dt><dd>{unggulan.data.jenis}</dd></div>
+        </dl>
+        <a class="cta" href={`/program-kerja/${unggulan.id}/`}>Lihat detail program <span aria-hidden="true">→</span></a>
       </div>
-    </form>
-    <div class="results-line"><span id="jumlah-proker">{proker.length} program ditampilkan</span><span>Informasi diperbarui sesuai dokumentasi</span></div>
-    <div class="program-grid" id="daftar-proker">{proker.map((item) => <ProgramRow program={item} card />)}</div>
-    <div class="empty-state" id="proker-kosong" hidden>
-      <p class="eyebrow">TIDAK ADA HASIL</p><h2>Belum ada program untuk filter ini</h2>
-      <p>Lokasi beberapa program masih menunggu konfirmasi. Atur ulang filter untuk melihat seluruh katalog.</p>
+    </article>
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-top:48px">
+      <h2>Daftar program kerja</h2>
+      <p class="meta" id="jumlah-program">Menampilkan {proker.length} program</p>
     </div>
-    <p class="catalog-footnote">Catatan: status dan desa pada data contoh merupakan placeholder awal. Perbarui berdasarkan informasi pelaksanaan yang telah diverifikasi.</p>
+    {proker.map((p, i) => (
+      <article class="program-row" data-program data-desa={p.data.desa} data-status={p.data.status} data-kategori={p.data.pilar !== '-' ? p.data.pilar : p.data.jenis} data-teks={`${p.data.judul} ${p.data.ringkasan} ${p.data.desa}`.toLowerCase()}>
+        <p class="num">{String(i+1).padStart(2,'0')}</p>
+        <div>
+          <p class="cat">{p.data.pilar !== '-' ? p.data.pilar : p.data.jenis}</p>
+          <h3 style="margin:10px 0"><a href={`/program-kerja/${p.id}/`} style="color:inherit">{p.data.judul}</a></h3>
+          <p>{p.data.ringkasan}</p>
+          <a class="cta" href={`/program-kerja/${p.id}/`}>Lihat detail <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="program-meta">
+          <div><dt>Desa</dt><dd>{p.data.desa}</dd></div>
+          <div><dt>Periode</dt><dd>Periode IV 2026–2027</dd></div>
+          <div><dt>Jenis</dt><dd>{p.data.jenis}</dd></div>
+          <div><dt>Klaster</dt><dd>{p.data.klaster}</dd></div>
+          <div><dt>Sasaran</dt><dd>[Sasaran program]</dd></div>
+          <div><dt>Status</dt><dd class="status">{p.data.status}</dd></div>
+        </dl>
+      </article>
+    ))}
+    <p class="empty-note" id="program-kosong" hidden>Tidak ada program yang cocok dengan pencarian/filter ini.</p>
   </div>
+  <Explore links={[{label:'Profil Desa',href:'/kenali-desa/'},{label:'Artikel',href:'/tulisan/'},{label:'Kegiatan KKN',href:'/arsip/'}]} />
   <script>
-    const form = document.querySelector('#filter-proker');
-    const rows = [...document.querySelectorAll('[data-proker]')];
-    const empty = document.querySelector('#proker-kosong');
-    const count = document.querySelector('#jumlah-proker');
-    function apply() {
-      const data = new FormData(form);
-      const q = String(data.get('q') || '').toLowerCase();
-      const pilar = String(data.get('pilar') || '');
-      const desa = String(data.get('desa') || '');
-      const status = String(data.get('status') || '');
-      let visible = 0;
-      for (const row of rows) {
-        const match = (!q || row.textContent.toLowerCase().includes(q)) && (!pilar || row.dataset.pilar === pilar) && (!desa || row.dataset.desa === desa) && (!status || row.dataset.status === status);
-        row.hidden = !match;
-        if (match) visible += 1;
-      }
-      empty.hidden = visible !== 0;
-      count.textContent = `${visible} program ditampilkan`;
+    const items = [...document.querySelectorAll('[data-program]')];
+    const tabs = [...document.querySelectorAll('[data-kategori]')];
+    const search = document.getElementById('cari-program');
+    const desa = document.getElementById('filter-desa');
+    const status = document.getElementById('filter-status');
+    const kosong = document.getElementById('program-kosong');
+    const jumlah = document.getElementById('jumlah-program');
+    let kategoriAktif = 'Semua Kategori';
+    function render() {
+      const q = (search?.value ?? '').trim().toLowerCase();
+      let tampil = 0;
+      items.forEach(el => {
+        const ok = (kategoriAktif === 'Semua Kategori' || el.dataset.kategori === kategoriAktif)
+          && (desa.value === 'Semua Desa' || el.dataset.desa === desa.value)
+          && (status.value === 'Semua Status' || el.dataset.status === status.value)
+          && (!q || el.dataset.teks.includes(q));
+        el.style.display = ok ? '' : 'none';
+        if (ok) tampil++;
+      });
+      if (kosong) kosong.hidden = tampil > 0;
+      if (jumlah) jumlah.textContent = `Menampilkan ${tampil} program`;
     }
-    form?.addEventListener('input', apply);
-    form?.addEventListener('submit', (e) => e.preventDefault());
-    document.querySelector('#reset-proker')?.addEventListener('click', () => { form.reset(); apply(); });
+    tabs.forEach(t => t.addEventListener('click', () => {
+      kategoriAktif = t.dataset.kategori;
+      tabs.forEach(x => x.setAttribute('aria-pressed', String(x === t)));
+      render();
+    }));
+    [search, desa, status].forEach(el => el?.addEventListener('input', render));
+    render();
   </script>
 </BaseLayout>

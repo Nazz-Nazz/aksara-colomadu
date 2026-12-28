@@ -1,60 +1,68 @@
 ---
-import { getCollection, getEntry, render } from 'astro:content';
-import ArticleRow from '../../components/ArticleRow.astro';
-import Photo from '../../components/Photo.astro';
-import SectionHead from '../../components/SectionHead.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getCollection, render } from 'astro:content';
 import { formatDate } from '../../data/site';
 export async function getStaticPaths() {
-  const artikel = await getCollection('artikel', ({ data }) => data.status === 'siap-terbit');
-  return artikel.map((item) => ({ params: { id: item.id }, props: { item } }));
+  const artikel = (await getCollection('artikel')).filter(a => a.data.status === 'siap-terbit');
+  return artikel.map((a, i) => ({ params: { id: a.id }, props: { a, artikel, i } }));
 }
-const { item } = Astro.props;
-const { Content } = await render(item);
-const prokerTerkait = item.data.prokerTerkait ? await getEntry('proker', item.data.prokerTerkait) : undefined;
-const terkait = (await getCollection('artikel', ({ id, data }) => id !== item.id && data.status === 'siap-terbit' && data.kategori === item.data.kategori)).slice(0, 2);
-const words = item.body?.trim().split(/\s+/).filter(Boolean).length ?? 0;
-const minutes = Math.max(1, Math.ceil(words / 200));
-const tanggal = item.data.tanggal ? formatDate(item.data.tanggal) : '[Tanggal Publikasi]';
+const { a, artikel, i } = Astro.props;
+const { Content } = await render(a);
+const lainnya = artikel.filter(x => x.id !== a.id).slice(0, 3);
+const sebelum = artikel[i - 1];
+const sesudah = artikel[i + 1];
 ---
-<BaseLayout title={item.data.judul} description={item.data.ringkasan}>
-  <div class="container page-shell article-detail-shell">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><span><a href="/">Beranda</a></span><span><i>/</i><a href="/tulisan/">Tulisan</a></span><span><i>/</i><span aria-current="page">{item.data.judul}</span></span></nav>
-    <article class="article-detail">
-      <header class="article-detail-header">
-        <p class="eyebrow">{item.data.kategori}</p>
-        <h1>{item.data.judul}</h1>
-        <p class="article-detail-deck">{item.data.ringkasan}</p>
-        <div class="author-meta">
-          <div class="author-initial">A</div>
-          <div><strong>{item.data.penulis}</strong><span>{item.data.jurusan} · {item.data.subunit}</span></div>
-          <div class="author-date"><span>{tanggal}</span><span>{minutes} menit baca</span></div>
-        </div>
-      </header>
-      <Photo src={item.data.fotoSampul} label="Foto sampul artikel" aspect="wide" alt={item.data.judul} caption={item.data.keteranganFoto} credit={item.data.kreditFoto} />
-      <div class="article-body-layout">
-        <aside class="article-side-note">
-          <span class="eyebrow">INFORMASI</span>
-          <span>{item.data.desa === 'Belum ditentukan' ? '[Desa terkait]' : `Desa ${item.data.desa}`}</span>
-          <span>{tanggal}</span>
-        </aside>
-        <div class="article-body">
-          <Content />
-          <div class="article-editor-note">Catatan: informasi bertanda kurung siku merupakan placeholder dan perlu dilengkapi sebelum publikasi.</div>
-        </div>
-      </div>
-      <div class="article-related-links">
-        <div><span class="eyebrow">PROFIL DESA</span><a href="/kenali-desa/">Kenali Desa Ngasem dan Desa Bolon ↗</a>{item.data.desa === 'Belum ditentukan' && <p class="small-note">Penempatan artikel belum ditentukan.</p>}</div>
-        {prokerTerkait && <div><span class="eyebrow">PROGRAM TERKAIT</span><a href={`/program-kerja/${prokerTerkait.id}/`}>{prokerTerkait.data.judul} ↗</a></div>}
-        <div><span class="eyebrow">ARSIP KEGIATAN</span><a href="/arsip/">Telusuri arsip mingguan ↗</a></div>
-      </div>
-    </article>
-    {terkait.length > 0 && (
-      <section class="related-articles">
-        <SectionHead eyebrow="LANJUTKAN MEMBACA" title="Tulisan terkait" href="/tulisan/" linkText="Semua tulisan" />
-        <div class="related-grid">{terkait.map((entry) => <ArticleRow artikel={entry} compact />)}</div>
-      </section>
-    )}
-    <a class="back-link" href="/tulisan/">← Kembali ke tulisan</a>
+<BaseLayout title={a.data.judul} description={a.data.ringkasan}>
+  <Breadcrumb items={[{ label: 'Artikel', href: '/tulisan/' }, { label: a.data.kategori }]} />
+  <section class="wrap page-head">
+    <p class="cat">{a.data.kategori}</p>
+    <h1 style="margin-top:14px">{a.data.judul}</h1>
+    <p class="standfirst">{a.data.ringkasan}</p>
+    <dl class="meta-grid">
+      <div><dt>Penulis</dt><dd>{a.data.penulis}</dd></div>
+      <div><dt>Tanggal</dt><dd>{a.data.tanggal ? formatDate(a.data.tanggal) : '[Tanggal publikasi]'}</dd></div>
+      <div><dt>Desa</dt><dd>{a.data.desa}</dd></div>
+      <div><dt>Lokasi</dt><dd>Colomadu, Karanganyar</dd></div>
+    </dl>
+  </section>
+  <div class="wrap">
+    <Photo src={a.data.fotoSampul ?? ''} alt="" caption={a.data.keteranganFoto} credit={a.data.kreditFoto} ratio="ratio-wide" />
   </div>
+  <section class="wrap section grid-73">
+    <article class="reading"><Content /></article>
+    <aside class="side-box" aria-label="Informasi catatan">
+      <p class="eyebrow">Informasi Catatan</p>
+      <dl style="margin-top:14px">
+        <div><dt>Penulis</dt><dd>{a.data.penulis}</dd></div>
+        <div><dt>Program Studi</dt><dd>{a.data.jurusan}</dd></div>
+        <div><dt>Subunit</dt><dd>{a.data.subunit}</dd></div>
+        <div><dt>Tanggal publikasi</dt><dd>{a.data.tanggal ? formatDate(a.data.tanggal) : '[Tanggal publikasi]'}</dd></div>
+        <div><dt>Kategori</dt><dd>{a.data.kategori}</dd></div>
+        <div><dt>Lokasi terkait</dt><dd>Desa Ngasem &amp; Desa Bolon, Kecamatan Colomadu, Kabupaten Karanganyar</dd></div>
+        {a.data.prokerTerkait && <div><dt>Program terkait</dt><dd><a href={`/program-kerja/${a.data.prokerTerkait}/`}>Lihat program kerja</a></dd></div>}
+      </dl>
+    </aside>
+  </section>
+  <section class="wrap section-tight">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:32px">
+      <h2>Cerita lainnya</h2><a class="cta" href="/tulisan/">Semua artikel <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="grid-3">
+      {lainnya.map(x => (
+        <article>
+          <Photo src={x.data.fotoSampul ?? ''} alt="" caption={x.data.keteranganFoto} credit={x.data.kreditFoto} ratio="ratio-43" />
+          <p class="cat" style="margin-top:18px">{x.data.kategori}</p>
+          <h3 style="margin:10px 0"><a href={`/tulisan/${x.id}/`} style="color:inherit">{x.data.judul}</a></h3>
+          <p>{x.data.ringkasan}</p>
+          <p class="meta">{x.data.tanggal ? formatDate(x.data.tanggal) : '[Tanggal publikasi]'}</p>
+        </article>
+      ))}
+    </div>
+    <nav class="prev-next" aria-label="Artikel sebelum dan sesudah">
+      <div>{sebelum && <><p class="meta">← Artikel sebelumnya</p><h3><a href={`/tulisan/${sebelum.id}/`} style="color:inherit">{sebelum.data.judul}</a></h3></>}</div>
+      <div class="next">{sesudah && <><p class="meta">Artikel selanjutnya →</p><h3><a href={`/tulisan/${sesudah.id}/`} style="color:inherit">{sesudah.data.judul}</a></h3></>}</div>
+    </nav>
+  </section>
 </BaseLayout>
