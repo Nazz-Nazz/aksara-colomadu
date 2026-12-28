@@ -5,7 +5,7 @@ Foto stok/ilustrasi bukan dokumentasi kegiatan KKN. Caption di website diawali "
 | File | Slot | Sumber | Fotografer | Lisensi |
 |---|---|---|---|---|
 | `public/images/desa/de-tjolomadoe.jpg` | Profil Desa (Potensi Warisan) | https://commons.wikimedia.org/wiki/File:Pabrik_Gula_Colomadu.jpg | Saverailfansindo | CC BY-SA 4.0 |
-| `public/images/editorial/de-tjolomadoe-cerobong.jpg` | Hero beranda (eksterior cerobong, dipotong dari foto asli untuk membuang foreground parkir) | https://commons.wikimedia.org/wiki/File:Pabrik_Gula_Colomadu_-_Sisi_Depan.jpg | Pinerineks | CC BY-SA 4.0 |
+| `public/images/editorial/de-tjolomadoe-cerobong.jpg` | Hero beranda (eksterior cerobong, lebar asli foto dipertahankan penuh; hanya langit dan foreground parkir dipangkas vertikal menjadi panorama 1920x817 agar full-bleed tanpa bidang krem sisi) | https://commons.wikimedia.org/wiki/File:Pabrik_Gula_Colomadu_-_Sisi_Depan.jpg | Pinerineks | CC BY-SA 4.0 |
 | `public/images/desa/ngasem-sawah.jpg` | Desa Ngasem (ilustrasi sawah Jawa Barat) | https://www.pexels.com/photo/32457199/ | nopayik | Pexels License |
 | `public/images/desa/bolon-sawah.jpg` | Desa Bolon (ilustrasi sawah Pelabuhan Ratu) | https://www.pexels.com/photo/1710010/ | Tom Fisk | Pexels License |
 | `public/images/artikel/bumdesa-ayam-petelur.jpg` | Artikel + proker BUMDesa | https://www.pexels.com/photo/195226/ | Alison Burrell | Pexels License |
