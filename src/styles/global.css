@@ -228,3 +228,19 @@ figcaption .credit::before{content:""}
 /* Foto unggulan mobile: rasio lebih lebar agar subjek tepi tidak terpotong */
 .lead-article figure.photo img{aspect-ratio:16/9}
 }
+
+/* Hero desktop: eyebrow + judul menimpa langit foto cerobong (pilihan user 28 Des 2026).
+   Mobile tidak berubah (foto dulu). Satu DOM; paragraf + CTA di bawah foto. */
+@media(min-width:901px){
+.hero{position:relative;display:grid;grid-template-areas:"photo" "stand" "cta";width:min(var(--wrap),calc(100% - 48px));margin:40px auto 0}
+.hero .wrap{width:100%}
+.hero-copy{display:contents}
+.hero-photo{grid-area:photo;position:relative}
+.hero-photo figure.photo img{aspect-ratio:16/9}
+/* Scrim krem sangat tipis dari atas, gradasi lembut bukan panel */
+.hero-photo::before{content:"";position:absolute;inset:0 0 auto 0;height:58%;z-index:1;pointer-events:none;border-radius:3px 3px 0 0;background:linear-gradient(to bottom,rgba(247,245,238,.78),rgba(247,245,238,.42) 55%,rgba(247,245,238,0))}
+.hero-eyebrow{position:absolute;z-index:2;top:44px;left:48px;max-width:55%}
+.hero-copy h1{position:absolute;z-index:2;top:72px;left:48px;max-width:min(55%,640px);margin:0}
+.hero-copy .standfirst{grid-area:stand;max-width:680px;margin:30px 0 0}
+.hero-copy .cta-row{grid-area:cta;margin-top:10px}
+}
